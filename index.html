@@ -51,7 +51,7 @@
     "eventsText": "Weitere Termine und Details folgen hier.",
     "ticketsLabel": "04 / Eintrittspreise",
     "ticketsTitle": "Dein Zugang.",
-    "ticketsText": "Hier findest du unsere Eintrittspreise und Getränkeoptionen. Tickets gibt es ausschließlich vor Ort an der Abendkasse – kein Online-Verkauf.",
+    "ticketsText": "Hier findest du unsere Eintrittspreise und Getränkeoptionen für die Abendkasse. Informationen zum Early-Bird-Vorverkauf findest du im separaten Ticketshop, sobald dieser freigeschaltet ist.",
     "infoLabel": "05 / Gut zu wissen",
     "infoTitle": "Rave zusammen.",
     "entryTitle": "Ausweis mitbringen",
@@ -99,7 +99,14 @@
       "price": "",
       "description": "Getränke im Eintrittspreis enthalten (Details folgen)."
     }
-  ]
+  ],
+  "season": {
+    "mode": "off",
+    "holiday": "christmas",
+    "intensity": 50
+  },
+  "announcements": [],
+  "shopUrl": ""
 }
 </script>
 
@@ -1550,6 +1557,10 @@ body {background:var(--bg);color:var(--white)}
 .price-heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:22px 24px;border-bottom:1px solid var(--line)}.price-heading strong{font:900 25px/1.1 var(--display);text-transform:uppercase;letter-spacing:.04em}.price-heading>.muted{margin-left:auto}.price-scroll{overflow:auto}.price-table{min-width:0;width:100%;table-layout:fixed}.price-table th:first-child{width:37%}.price-table th:last-child{width:23%;text-align:right}.price-table td{overflow-wrap:anywhere;vertical-align:middle}.price-table .price-name{font-weight:800;color:var(--white)}.price-table .price-description{color:var(--muted)}.price-table .price-value{text-align:right;font:900 clamp(18px,2.4vw,27px)/1.12 var(--display);color:var(--accent);letter-spacing:.03em}.price-note{padding:15px 24px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.price-fields{grid-template-columns:2fr 1fr}.price-fields .wide{grid-column:1/-1}
 @media(max-width:600px){.price-heading{padding:16px 12px}.price-heading>.muted{margin-left:0}.price-table th,.price-table td{padding:13px 10px;font-size:12px}.price-table .price-value{font-size:18px}.price-table th:first-child{width:35%}.price-table th:last-child{width:25%}.price-note{padding:12px}.price-fields{grid-template-columns:1fr}}
 
+
+/* Seasonal effects are decorative and never intercept clicks. */
+#seasonLayer{position:fixed;inset:0;pointer-events:none;z-index:25;overflow:hidden}.season-particle{position:absolute;left:var(--x);top:-50px;font-size:var(--size);color:#e5e5e5;opacity:.46;animation:dk-season-fall var(--dur) linear var(--delay) infinite;will-change:transform}#seasonLayer[data-holiday="easter"] .season-particle{opacity:.42;animation-name:dk-egg-bounce;animation-timing-function:ease-in-out}#seasonLayer[data-holiday="newyear"] .season-particle,#seasonLayer[data-holiday="silvester"] .season-particle{animation-name:dk-firework;color:#d9ff65}@keyframes dk-season-fall{0%{transform:translate(0,-10vh) rotate(0)}100%{transform:translate(var(--drift),115vh) rotate(230deg)}}@keyframes dk-egg-bounce{0%{transform:translate(0,-10vh) rotate(-20deg)}45%{transform:translate(var(--drift),85vh) rotate(30deg)}65%{transform:translate(0,45vh) rotate(-20deg)}90%,100%{transform:translate(var(--drift),115vh) rotate(70deg)}}@keyframes dk-firework{0%{transform:translateY(90vh) scale(.5);opacity:0}50%{transform:translate(var(--drift),30vh) scale(1.6);opacity:.5}100%{transform:translateY(10vh) scale(.8);opacity:0}}.motion-off #seasonLayer{display:none}@media(prefers-reduced-motion:reduce){#seasonLayer{display:none!important}}
+#announcementDialog{width:min(560px,calc(100% - 32px));max-height:90vh;overflow:auto;background:var(--card);color:var(--white);border:1px solid var(--accent);padding:24px;box-shadow:0 0 70px #000b}#announcementDialog::backdrop{background:#000c;backdrop-filter:blur(4px)}.announcement-top{display:flex;align-items:center;justify-content:space-between;gap:12px}#announcementTitle{font:900 clamp(28px,6vw,48px)/1 var(--display);text-transform:uppercase;overflow-wrap:anywhere}#announcementText{white-space:pre-wrap;overflow-wrap:anywhere}#announcementImage{width:100%;max-height:240px;object-fit:cover;margin-top:12px}#announcementButton{margin-top:20px}#announcementCountdown{margin-bottom:14px}.early-bird-link{padding:24px;border-top:1px solid var(--line);background:var(--card)}.early-bird-link strong{font:900 28px var(--display);color:var(--accent)}
 </style>
 </head>
 
@@ -1619,7 +1630,7 @@ Nikitech</td><td><span class="status live">Angekündigt</span></td><td>Infos fol
 <section class="section tickets" id="tickets"><div class="wrap">
 <div class="section-label mono" data-copy="ticketsLabel">04 / Eintrittspreise</div>
 <h2 data-copy="ticketsTitle">Dein Zugang.</h2>
-<p data-copy="ticketsText">Hier findest du unsere Eintrittspreise und Getränkeoptionen. Tickets gibt es ausschließlich vor Ort an der Abendkasse – kein Online-Verkauf.</p>
+<p data-copy="ticketsText">Hier findest du unsere Eintrittspreise und Getränkeoptionen für die Abendkasse. Informationen zum Early-Bird-Vorverkauf findest du im separaten Ticketshop, sobald dieser freigeschaltet ist.</p>
 <div class="ticket-box" id="ticketBox"></div></div></section>
 
 <!-- Visitor information -->
@@ -1635,10 +1646,11 @@ Nikitech</td><td><span class="status live">Angekündigt</span></td><td>Infos fol
 <dialog id="crewGate" aria-labelledby="gateTitle"><form id="gateForm"><div class="gate-top"><span class="mono">DRUCKKAMMER // CREW ONLY</span><button type="button" class="close" id="gateClose" aria-label="Schließen">×</button></div><h2 id="gateTitle">ACCESS<span class="red">_</span>KEY</h2><p>Passwort eingeben, um den Website-Editor zu öffnen.</p><div class="field"><label for="gatePassword">Crew-Passwort</label><input id="gatePassword" type="password" required autocomplete="off" placeholder="••••••••••••"></div><p id="gateMessage" role="status" aria-live="polite"></p><button class="btn" id="gateSubmit" type="button">Editor entsperren ↗</button><small>Lokaler Editor. Änderungen werden erst nach dem HTML-Upload auf GitHub veröffentlicht.</small></form></dialog>
 <div id="crewToast" role="status" aria-live="polite" hidden></div>
 <!-- 04 / BROWSER EDITOR – password-gated interface; static hosting, not server authentication -->
-<div class="editor" id="editor" role="dialog" aria-modal="true" aria-labelledby="editorTitle"><div class="editor-panel"><div class="editor-head"><div><h2 id="editorTitle">Druckkammer / Editor</h2><div class="mono muted">Crew Access // Lokale Bearbeitung · kein Online-Adminbereich</div></div><button class="close" id="closeEditor" aria-label="Editor schließen">×</button></div><p>Bearbeite die Veranstaltungen und Eintrittspreise. Änderungen bleiben in diesem Browser, bis du die aktualisierte HTML-Datei herunterlädst und auf deinem Webspace ersetzt. Es werden keine Zahlungen oder Ticketdaten auf dieser Seite verarbeitet.</p><h3>Events verwalten</h3><details class="editor-help"><summary>Status-Legende / Event status</summary><dl><dt>Angekündigt</dt><dd>Event veröffentlicht. Details und Eintrittspreise können angezeigt werden.</dd><dt>Vorverkauf</dt><dd>Optionaler Status für einen Vorverkauf vor Ort; kein Online-Verkauf.</dd><dt>Ausverkauft</dt><dd>Bleibt als nächster Rave sichtbar; keine weiteren Eintritte verfügbar.</dd><dt>Abgesagt</dt><dd>Bleibt in der Tabelle, kein Countdown.</dd><dt>Vergangen</dt><dd>Archivstatus. Wird nach dem Eventdatum automatisch angezeigt.</dd></dl><p>Das Datum bestimmt die Reihenfolge. Statusänderungen sind reine Informationen.</p></details><div id="editRows"></div><button class="btn secondary small" id="addEvent">+ Event hinzufügen</button><details class="editor-custom"><summary>Website-Texte bearbeiten / Website copy</summary><p>Überschriften, Beschreibungen, Motto und weitere sichtbare Texte. Zeilenumbrüche sind möglich.</p><div class="fields" id="copyFields"></div></details><details class="editor-custom"><summary>Farben ändern / Theme colours</summary><p>Die wichtigsten Farben der Website. Standardwerte entsprechen dem neuen Underground-Design.</p><div class="fields" id="themeFields"></div><button type="button" class="btn secondary small" id="resetTheme" style="margin-top:12px">Farben auf Dateivorgaben zurücksetzen</button></details><h3>Eintrittspreise / Abendkasse</h3><p>Preise und Getränkeoptionen für die Abendkasse. Freie Texteingabe, z. B. 10 €, Kostenlos oder Preis folgt. Ein leerer Preis wird als „Preis folgt“ angezeigt.</p><div id="priceEditRows"></div><button type="button" class="btn secondary small" id="addPrice">+ Preiskategorie hinzufügen</button>
-<h3>Rechtliche Links (vor Veröffentlichung ergänzen)</h3><div class="fields"><div class="field"><label for="legalUrl">Impressum – HTTPS-URL</label><input id="legalUrl" type="url" placeholder="https://..."></div><div class="field"><label for="privacyUrl">Datenschutz – HTTPS-URL</label><input id="privacyUrl" type="url" placeholder="https://..."></div><div class="field"><label for="editorVisible">Editor in veröffentlichter Website</label><select id="editorVisible"><option value="yes">Anzeigen</option><option value="no">Ausblenden (Aufruf über #edit)</option></select></div></div><div class="editor-actions"><button class="btn" id="saveEdits">Änderungen speichern</button><button class="btn secondary" id="downloadSite">HTML exportieren ↓</button><button class="btn secondary" id="downloadJson">Daten exportieren ↓</button><button class="btn secondary" id="importJson">Daten importieren ↑</button><input id="jsonFile" type="file" accept="application/json,.json" hidden=""></div><div class="editor-message" id="editorMessage" role="status"></div></div></div>
+<div class="editor" id="editor" role="dialog" aria-modal="true" aria-labelledby="editorTitle"><div class="editor-panel"><div class="editor-head"><div><h2 id="editorTitle">Druckkammer / Editor</h2><div class="mono muted">Crew Access // Lokale Bearbeitung · kein Online-Adminbereich</div></div><button class="close" id="closeEditor" aria-label="Editor schließen">×</button></div><p>Bearbeite die Veranstaltungen und Eintrittspreise. Änderungen bleiben in diesem Browser, bis du die aktualisierte HTML-Datei herunterlädst und auf deinem Webspace ersetzt. Es werden keine Zahlungen oder Ticketdaten auf dieser Seite verarbeitet.</p><h3>Events verwalten</h3><details class="editor-help"><summary>Status-Legende / Event status</summary><dl><dt>Angekündigt</dt><dd>Event veröffentlicht. Details und Eintrittspreise können angezeigt werden.</dd><dt>Vorverkauf</dt><dd>Vorverkauf angekündigt; die tatsächliche Online-Verfügbarkeit wird im externen Shop verwaltet.</dd><dt>Ausverkauft</dt><dd>Bleibt als nächster Rave sichtbar; keine weiteren Eintritte verfügbar.</dd><dt>Abgesagt</dt><dd>Bleibt in der Tabelle, kein Countdown.</dd><dt>Vergangen</dt><dd>Archivstatus. Wird nach dem Eventdatum automatisch angezeigt.</dd></dl><p>Das Datum bestimmt die Reihenfolge. Statusänderungen sind reine Informationen.</p></details><div id="editRows"></div><button class="btn secondary small" id="addEvent">+ Event hinzufügen</button><details class="editor-custom"><summary>Website-Texte bearbeiten / Website copy</summary><p>Überschriften, Beschreibungen, Motto und weitere sichtbare Texte. Zeilenumbrüche sind möglich.</p><div class="fields" id="copyFields"></div></details><details class="editor-custom"><summary>Farben ändern / Theme colours</summary><p>Die wichtigsten Farben der Website. Standardwerte entsprechen dem neuen Underground-Design.</p><div class="fields" id="themeFields"></div><button type="button" class="btn secondary small" id="resetTheme" style="margin-top:12px">Farben auf Dateivorgaben zurücksetzen</button></details><h3>Eintrittspreise / Abendkasse</h3><p>Preise und Getränkeoptionen für die Abendkasse. Freie Texteingabe, z. B. 10 €, Kostenlos oder Preis folgt. Ein leerer Preis wird als „Preis folgt“ angezeigt.</p><div id="priceEditRows"></div><button type="button" class="btn secondary small" id="addPrice">+ Preiskategorie hinzufügen</button>
+<details class="editor-custom"><summary>Saisonale Effekte / Feiertage</summary><p>Auto = bundesweite Feiertage (Europa/Berlin). Regional = zusätzlich regionale Feiertage, unabhängig vom Bundesland. Manuell = jederzeit, auch Sondertage.</p><div class="fields"><div class="field"><label for="seasonMode">Modus</label><select id="seasonMode"><option value="off">Aus</option><option value="manual">Manuell</option><option value="auto">Automatisch (bundesweit)</option><option value="regional">Automatisch inkl. regional</option></select></div><div class="field"><label for="seasonHoliday">Effekt</label><select id="seasonHoliday"></select></div><div class="field"><label for="seasonIntensity">Intensität <span id="seasonIntensityValue"></span></label><input id="seasonIntensity" type="range" min="0" max="100" value="50"></div></div></details><details class="editor-custom"><summary>Ankündigungen &amp; Pop-ups</summary><p>Bis zu 10 Meldungen. Zeiten in Europe/Berlin. visit = jeder Aufruf, session = einmal pro Tab-Sitzung, once = einmal pro Browser (je Textversion).</p><div id="popupRows"></div><button type="button" class="btn secondary small" id="addPopup">+ Pop-up hinzufügen</button></details><details class="editor-custom"><summary>Early-Bird-Ticketshop</summary><p>Nur öffentlicher HTTPS-Link zum externen Shop. Preise, Zahlungsdaten, Bestellungen und QR-Tickets im sicheren Shop-Admin verwalten.</p><div class="field"><label for="shopUrl">Shop-Link (HTTPS)</label><input id="shopUrl" type="url" placeholder="https://tickets.druckkammer.eu/"></div></details><h3>Rechtliche Links (vor Veröffentlichung ergänzen)</h3><div class="fields"><div class="field"><label for="legalUrl">Impressum – HTTPS-URL</label><input id="legalUrl" type="url" placeholder="https://..."></div><div class="field"><label for="privacyUrl">Datenschutz – HTTPS-URL</label><input id="privacyUrl" type="url" placeholder="https://..."></div><div class="field"><label for="editorVisible">Editor in veröffentlichter Website</label><select id="editorVisible"><option value="yes">Anzeigen</option><option value="no">Ausblenden (Aufruf über #edit)</option></select></div></div><div class="editor-actions"><button class="btn" id="saveEdits">Änderungen speichern</button><button class="btn secondary" id="downloadSite">HTML exportieren ↓</button><button class="btn secondary" id="downloadJson">Daten exportieren ↓</button><button class="btn secondary" id="importJson">Daten importieren ↑</button><input id="jsonFile" type="file" accept="application/json,.json" hidden=""></div><div class="editor-message" id="editorMessage" role="status"></div></div></div>
 
 
+<div id="seasonLayer" aria-hidden="true"></div><dialog id="announcementDialog" aria-labelledby="announcementTitle"><div class="announcement-top"><span class="mono red">DRUCKKAMMER // ANNOUNCEMENT</span><button class="close" id="announcementClose" aria-label="Schließen">×</button></div><img id="announcementImage" hidden alt="" referrerpolicy="no-referrer"><h2 id="announcementTitle"></h2><p id="announcementText"></p><div id="announcementCountdown" class="countdown"></div><a id="announcementButton" class="btn" hidden></a></dialog>
 <!-- 05 / WEBSITE ENGINE – JavaScript -->
 <script>
 'use strict';
@@ -1713,7 +1725,7 @@ const copyDefaults = {
     "eventsText": "Weitere Termine und Details folgen hier.",
     "ticketsLabel": "04 / Eintrittspreise",
     "ticketsTitle": "Dein Zugang.",
-    "ticketsText": "Hier findest du unsere Eintrittspreise und Getränkeoptionen. Tickets gibt es ausschließlich vor Ort an der Abendkasse – kein Online-Verkauf.",
+    "ticketsText": "Hier findest du unsere Eintrittspreise und Getränkeoptionen für die Abendkasse. Informationen zum Early-Bird-Vorverkauf findest du im separaten Ticketshop, sobald dieser freigeschaltet ist.",
     "infoLabel": "05 / Gut zu wissen",
     "infoTitle": "Rave zusammen.",
     "entryTitle": "Ausweis mitbringen",
@@ -1852,10 +1864,29 @@ function cleanPrices(input) {
     const source = Array.isArray(input) ? input : (base.prices || []);
     return source.slice(0,100).map(row=>({name:str(row?.name,120).trim(),price:str(row?.price,60).trim(),description:str(row?.description,400).trim()})).filter(row=>row.name);
 }
+
+// 06 / SEASONAL EFFECTS + ANNOUNCEMENTS — no external dependencies.
+const holidays={newyear:['Neujahr','✦','✧','●'],goodfriday:['Karfreitag','✧','·'],easter:['Ostern','🥚','✿'],labor:['Tag der Arbeit','✦','·'],ascension:['Christi Himmelfahrt','☁','✧'],pentecost:['Pfingsten','✿','✧'],unity:['Tag der Deutschen Einheit','●','◆'],christmas:['Weihnachten','❄','❅','❆'],epiphany:['Heilige Drei Könige','✦','★'],womens:['Internationaler Frauentag','✿','♥'],corpus:['Fronleichnam','✧','✿'],assumption:['Mariä Himmelfahrt','✧','☁'],children:['Weltkindertag','✦','●'],reformation:['Reformationstag','✧','·'],allsaints:['Allerheiligen','✧','·'],repentance:['Buß- und Bettag','✧','·'],peace:['Augsburger Friedensfest','✿','✧'],halloween:['Halloween','🎃','✧'],silvester:['Silvester','✦','✧','●'],valentine:['Valentinstag','♥','♡'],nikolaus:['Nikolaus','❄','★']};
+function cleanSeason(s){return {mode:['off','manual','auto','regional'].includes(s?.mode)?s.mode:'off',holiday:Object.hasOwn(holidays,s?.holiday)?s.holiday:'christmas',intensity:Math.max(0,Math.min(100,Number(s?.intensity)||0))};}
+function cleanAnnouncements(a){return (Array.isArray(a)?a:[]).slice(0,10).map((x,i)=>({id:str(x.id,80)||'popup-'+i,enabled:x.enabled===true,title:str(x.title,140),text:str(x.text,1200),image:imageUrl(x.image),button:str(x.button,80),target:url(x.target)||(['#events','#tickets','#about'].includes(x.target)?x.target:''),start:str(x.start,16),end:str(x.end,16),deadline:str(x.deadline,16),frequency:['visit','session','once'].includes(x.frequency)?x.frequency:'session'}));}
+function dateKey(d){return d.toISOString().slice(0,10)}
+function easter(y){let a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),n=h+l-7*m+114;return new Date(Date.UTC(y,Math.floor(n/31)-1,n%31+1));}
+function holidayFor(day,regional=false){let y=+day.slice(0,4),md=day.slice(5),es=easter(y),delta=(Date.parse(day+'T00:00:00Z')-es.getTime())/86400000;let fixed={'01-01':'newyear','05-01':'labor','10-03':'unity','12-25':'christmas','12-26':'christmas'};if(regional)Object.assign(fixed,{'01-06':'epiphany','03-08':'womens','08-08':'peace','08-15':'assumption','09-20':'children','10-31':'reformation','11-01':'allsaints'});if(regional&&delta===60)return 'corpus';if(regional){let b=new Date(Date.UTC(y,10,22));b.setUTCDate(b.getUTCDate()-((b.getUTCDay()+4)%7));if(day===dateKey(b))return 'repentance';}return fixed[md]||({[-2]:'goodfriday',0:'easter',1:'easter',39:'ascension',49:'pentecost',50:'pentecost'})[delta]||'';}
+let seasonSignature='';
+function renderSeason(force=false){const s=data.season,host=$('seasonLayer');const key=s.mode==='manual'?s.holiday:s.mode==='auto'||s.mode==='regional'?holidayFor(berlinToday(),s.mode==='regional'):'';let sig=[key,s.intensity,motion].join('/');if(!force&&sig===seasonSignature)return;seasonSignature=sig;host.replaceChildren();if(!motion||!key||!s.intensity)return;host.dataset.holiday=key;let symbols=holidays[key].slice(1);for(let i=0;i<Math.ceil(s.intensity*.45);i++){let n=el('span','season-particle',symbols[i%symbols.length]);n.style.setProperty('--x',`${(i*71.37)%100}%`);n.style.setProperty('--size',`${12+(i*17)%25}px`);n.style.setProperty('--dur',`${9+(i*13)%12}s`);n.style.setProperty('--delay',`${-(i*7.7)%20}s`);n.style.setProperty('--drift',`${(i%2?1:-1)*(18+i%7*9)}px`);if(key==='unity')n.style.color=['#777','#d64d4d','#efcd58'][i%3];host.append(n);}}
+function berlinEpoch(v){if(!v||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(v))return NaN;let wanted=Date.parse(v+'Z'),t=wanted;const fmt=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});for(let i=0;i<3;i++){let actual=Date.parse(fmt.format(new Date(t)).replace(' ','T')+'Z');t+=wanted-actual;}return fmt.format(new Date(t)).replace(' ','T')===v?t:NaN;}
+let announcementTimer,shown=new Set();
+function showAnnouncement(p,preview=false){let d=$('announcementDialog');if(d.open)return;set('announcementTitle',p.title||'DRUCKKAMMER');set('announcementText',p.text);let im=$('announcementImage');im.hidden=!p.image;im.removeAttribute('src');if(p.image)im.src=p.image;let a=$('announcementButton');a.hidden=!(p.target&&p.button);a.href=p.target||'#top';a.textContent=p.button;const target=berlinEpoch(p.deadline);function tick(){let box=$('announcementCountdown');box.replaceChildren();box.hidden=!Number.isFinite(target);if(!Number.isFinite(target))return;let sec=Math.max(0,Math.ceil((target-Date.now())/1000));for(let [n,label] of [[Math.floor(sec/86400),'TAGE'],[Math.floor(sec/3600)%24,'STD'],[Math.floor(sec/60)%60,'MIN'],[sec%60,'SEK']]){let cell=el('div');cell.append(el('b','',String(n).padStart(2,'0')),el('small','',label));box.append(cell);}}tick();clearInterval(announcementTimer);announcementTimer=setInterval(tick,1000);d.showModal();if(!preview){shown.add(p.id);try{const storage=p.frequency==='once'?localStorage:sessionStorage;if(p.frequency!=='visit')storage.setItem('dk-popup-'+p.id,JSON.stringify(p));}catch{}}}
+function nextAnnouncement(){if($('announcementDialog').open||$('crewGate').open||$('editor').classList.contains('open'))return;let now=Date.now();for(let p of data.announcements){if(!p.enabled||shown.has(p.id)||p.start&&!(berlinEpoch(p.start)<=now)||p.end&&!(berlinEpoch(p.end)>now))continue;try{if(p.frequency!=='visit'&&(p.frequency==='once'?localStorage:sessionStorage).getItem('dk-popup-'+p.id)===JSON.stringify(p))continue;}catch{}showAnnouncement(p);break;}}
+function popupRow(p={id:globalThis.crypto?.randomUUID?.()||'p-'+Date.now()+'-'+Math.random(),enabled:false,title:'',text:'',image:'',button:'',target:'',start:'',end:'',deadline:'',frequency:'session'}){let card=el('div','edit-row popup-row');card.dataset.id=p.id;let head=el('div','edit-row-head'),remove=el('button','btn secondary small','Entfernen');remove.type='button';remove.onclick=()=>card.remove();head.append(el('strong','mono','ANKÜNDIGUNG'),remove);let grid=el('div','fields');grid.append(field('Aktiv','enabled',p.enabled?'yes':'no','text',['yes','no']),field('Titel','title',p.title),field('Text','description',p.text),field('Bild-URL (HTTPS)','image',p.image),field('Button-Text','button',p.button),field('Button-Ziel (HTTPS oder #tickets)','target',p.target),field('Anzeigen ab (Berlin)','start',p.start,'datetime-local'),field('Anzeigen bis (Berlin)','end',p.end,'datetime-local'),field('Countdown bis (Berlin)','deadline',p.deadline,'datetime-local'),field('Häufigkeit: visit / session / once','frequency',p.frequency,'text',['visit','session','once']));let preview=el('button','btn secondary small','Vorschau');preview.type='button';preview.onclick=()=>{try{showAnnouncement(readPopup(card),true)}catch(e){set('editorMessage',e.message)}};card.append(head,grid,preview);$('popupRows').append(card);}
+function readPopup(card){let x=Object.fromEntries([...card.querySelectorAll('[data-key]')].map(n=>[n.dataset.key,n.value]));x.id=card.dataset.id;x.enabled=x.enabled==='yes';x.text=x.description;for(let k of ['start','end','deadline'])if(x[k]&&!Number.isFinite(berlinEpoch(x[k])))throw Error('Pop-up: Ungültige Uhrzeit (Berlin).');if(x.start&&x.end&&berlinEpoch(x.end)<=berlinEpoch(x.start))throw Error('Pop-up: Ende muss nach Beginn liegen.');if(x.image&&!imageUrl(x.image))throw Error('Pop-up: HTTPS-Bildlink erforderlich.');if(x.target&&!url(x.target)&&!['#events','#tickets','#about'].includes(x.target))throw Error('Pop-up: Ungültiger Button-Link.');return cleanAnnouncements([x])[0];}
+function drawExtras(){let s=draft.season;$('seasonMode').value=s.mode;$('seasonHoliday').value=s.holiday;$('seasonIntensity').value=s.intensity;$('seasonIntensityValue').textContent=s.intensity+'%';$('popupRows').replaceChildren();draft.announcements.forEach(popupRow);$('shopUrl').value=draft.shopUrl;}
+function readExtras(){draft.season=cleanSeason({mode:$('seasonMode').value,holiday:$('seasonHoliday').value,intensity:$('seasonIntensity').value});draft.announcements=[...$('popupRows').children].map(readPopup);draft.shopUrl=validateOptional($('shopUrl').value,'Ticketshop');}
+
 function clean(x) {
     if (!x || !Array.isArray(x.events))
         throw Error('Ungültige Datendatei.');
-    return { events: x.events.slice(0, 200).map((e, i) => ({ id: str(e.id, 12) || String(i + 1).padStart(3, '0'), date: dateOK(e.date) ? e.date : '', title: str(e.title, 120) || 'Neues Event', place: str(e.place, 120), time: str(e.time, 80), status: statuses.includes(e.status) ? e.status : 'Angekündigt', description: str(e.description, 1500), djs: str(e.djs, 1500), djImages: cleanDjImages(e.djImages), })), prices: cleanPrices(x.prices), legal: { impressum: url(x.legal?.impressum), privacy: url(x.legal?.privacy) }, showEditor: x.showEditor !== false, copy: readCopy(x.copy || base.copy), theme: readTheme(x.theme || base.theme) };
+    return { events: x.events.slice(0, 200).map((e, i) => ({ id: str(e.id, 12) || String(i + 1).padStart(3, '0'), date: dateOK(e.date) ? e.date : '', title: str(e.title, 120) || 'Neues Event', place: str(e.place, 120), time: str(e.time, 80), status: statuses.includes(e.status) ? e.status : 'Angekündigt', description: str(e.description, 1500), djs: str(e.djs, 1500), djImages: cleanDjImages(e.djImages), })), prices: cleanPrices(x.prices), legal: { impressum: url(x.legal?.impressum), privacy: url(x.legal?.privacy) }, showEditor: x.showEditor !== false, copy: readCopy(x.copy || base.copy), theme: readTheme(x.theme || base.theme), season: cleanSeason(x.season), announcements: cleanAnnouncements(x.announcements), shopUrl: url(x.shopUrl) };
 }
 data = clean(base);
 try {
@@ -2003,12 +2034,13 @@ function render() {
     }
     $('openEditor').hidden = !data.showEditor;
     countdown();
+    renderSeason();
 }
 // Admission price table — no checkout, external provider or payment processing.
 function renderTicket() {
     const box = $('ticketBox'); box.replaceChildren();
     const heading=el('div','price-heading');
-    heading.append(el('span','mono red','// ABENDKASSE'),el('strong','','Eintritt & Getränke'),el('span','mono muted','KEIN ONLINE-VERKAUF'));
+    heading.append(el('span','mono red','// ABENDKASSE'),el('strong','','Eintritt & Getränke'),el('span','mono muted','PREISE VOR ORT'));
     box.append(heading);
     const scroll=el('div','price-scroll'); const table=el('table','price-table');
     table.setAttribute('aria-label','Eintrittspreise an der Abendkasse');
@@ -2019,7 +2051,7 @@ function renderTicket() {
     }
     if (!data.prices.length) {const tr=el('tr'),td=el('td','','Eintrittspreise werden bekannt gegeben.');td.colSpan=3;tr.append(td);body.append(tr);}
     table.append(body);scroll.append(table);box.append(scroll);
-    box.append(el('div','price-note','Eintritt ausschließlich vor Ort. Kein Online-Ticketverkauf.'));
+    box.append(el('div','price-note','Preise an der Abendkasse.')); if(data.shopUrl){let b=el('div','early-bird-link');b.append(el('strong','','EARLY BIRD // ONLINE'),el('p','','Vorverkauf und sichere Zahlung im separaten Ticketshop.'),link('Zum Ticketshop ↗',data.shopUrl,'btn'));box.append(b);}
 }
 function addPriceRow(row={name:'',price:'',description:''}) {
     const card=el('div','edit-row price-edit-row');
@@ -2211,6 +2243,7 @@ function showEditor() {
     drawEditor();
     drawCustomEditor();
     drawPriceEditor();
+    drawExtras();
     $('legalUrl').value = draft.legal.impressum;
     $('privacyUrl').value = draft.legal.privacy;
     $('editorVisible').value = draft.showEditor ? 'yes' : 'no';
@@ -2230,6 +2263,7 @@ function closeEditor() {
     $('copyFields').replaceChildren();
     $('themeFields').replaceChildren();
     $('priceEditRows').replaceChildren();
+    $('popupRows').replaceChildren();
     document.body.style.overflow = '';
     clearEditHash();
     if (priorFocus?.isConnected)
@@ -2268,6 +2302,7 @@ function collect() {
         }
     }
     draft.prices = readPriceEditor();
+    readExtras();
     draft.legal = { impressum: validateOptional($('legalUrl').value, 'Impressum'), privacy: validateOptional($('privacyUrl').value, 'Datenschutz') };
     draft.showEditor = $('editorVisible').value === 'yes';
     return clean(draft);
@@ -2325,6 +2360,12 @@ function exportHTML() {
     root.querySelector('#copyFields').replaceChildren();
     root.querySelector('#themeFields').replaceChildren();
     root.querySelector('#priceEditRows').replaceChildren();
+    root.querySelector('#popupRows').replaceChildren();
+    root.querySelector('#seasonLayer').replaceChildren();
+    root.querySelector('#announcementDialog').removeAttribute('open');
+    root.querySelector('#announcementImage').removeAttribute('src');
+    root.querySelector('#announcementImage').hidden=true;
+    for (const id of ['announcementTitle','announcementText','announcementCountdown','announcementButton']) root.querySelector('#'+id).textContent='';
     root.querySelector('#crewToast').hidden=true;
     root.querySelector('#crewToast').textContent='';
     root.querySelector('#gateMessage').removeAttribute('data-state');
@@ -2348,7 +2389,7 @@ $('editor').addEventListener('click', e => {
         closeEditor();
 });
 document.addEventListener('keydown', e => {
-    if (!$('editor').classList.contains('open'))
+    if (!$('editor').classList.contains('open') || $('announcementDialog').open)
         return;
     if (e.key === 'Escape')
         closeEditor();
@@ -2395,6 +2436,7 @@ $('jsonFile').onchange = async (e) => {
         drawEditor();
         drawCustomEditor();
         drawPriceEditor();
+    drawExtras();
         $('legalUrl').value = obj.legal.impressum;
         $('privacyUrl').value = obj.legal.privacy;
         $('editorVisible').value = obj.showEditor ? 'yes' : 'no';
@@ -2422,6 +2464,7 @@ function applyMotion() {
     document.body.classList.toggle('motion-off', !motion);
     $('lightToggle').textContent = 'LICHT: ' + (motion ? 'AN' : 'AUS');
     $('lightToggle').setAttribute('aria-pressed', String(motion));
+    renderSeason();
 }
 $('lightToggle').onclick = () => {
     motion = !motion && !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2432,8 +2475,12 @@ $('lightToggle').onclick = () => {
     catch {
     }
 };
+$('seasonHoliday').replaceChildren();for(const [k,v] of Object.entries(holidays)){let o=el('option','',v[0]);o.value=k;$('seasonHoliday').append(o);}
+$('seasonIntensity').oninput=e=>set('seasonIntensityValue',e.target.value+'%');$('addPopup').onclick=()=>{if(editorUnlocked&&$('popupRows').children.length<10)popupRow();};
+$('announcementClose').onclick=()=>$('announcementDialog').close();$('announcementButton').onclick=()=>$('announcementDialog').close();$('announcementDialog').addEventListener('close',()=>{clearInterval(announcementTimer);setTimeout(nextAnnouncement,500);});
 applyMotion();
 render();
+setTimeout(nextAnnouncement,650);setInterval(()=>{renderSeason();nextAnnouncement();},15000);
 if ('IntersectionObserver' in window) {
     const reveal = new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in-view');reveal.unobserve(entry.target);}}),{threshold:0.08});
     document.querySelectorAll('main .section').forEach(section=>reveal.observe(section));
