@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de" style="--bg: #181818; --accent: #d4d4d4; --white: #f0f0f0; --muted: #a9a9a9; --line: #454545; --panel: #232323; --card: #252525; --surface: #202020; --raised: #303030; --poster-glow: #626262; --hero-glow: #787878; --button-text: #101010;"><head>
+<html lang="de"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0e0e0e"><meta name="description" content="Druckkammer – unabhängiges Underground-Rave-Projekt aus dem Landkreis Cloppenburg. Techno, harte Bässe und gemeinsame Nächte.">
 <title>Druckkammer — Underground Techno Crew</title>
@@ -8,7 +8,8 @@
      01 / QUICK CUSTOMIZATION / SCHNELLE ANPASSUNG
      Edit the JSON below, or use "Website bearbeiten" in the browser.
      Dates: YYYY-MM-DD. Empty strings = not announced / not configured.
-     DJs: one per line (use \n inside JSON). URLs: https:// only.
+     prices = admission table; price is free text. Empty price = Preis folgt.
+     DJs: one per line (use \n inside JSON); djImages: [{"name":"DJ name","url":"https://..."}]. URLs: https:// only.
      Status: Angekündigt | Vorverkauf | Ausverkauft | Abgesagt | Vergangen
      Keep quotation marks and commas valid. Save as UTF-8.
      Copy = public text; theme = main colours (six-digit hex).
@@ -25,15 +26,9 @@
       "status": "Angekündigt",
       "description": "Unser erster Rave – eiskalter Januar, heiße Beats und kompromisslose Bässe!",
       "djs": "Nilstech\nNikitech",
-      "ticket": ""
+      "djImages": []
     }
   ],
-  "ticket": {
-    "embed": "",
-    "url": "",
-    "height": 650,
-    "label": "Ticket-System öffnen"
-  },
   "legal": {
     "impressum": "",
     "privacy": ""
@@ -54,9 +49,9 @@
     "eventsLabel": "03 / Termine",
     "eventsTitle": "Alle Events",
     "eventsText": "Weitere Termine und Details folgen hier.",
-    "ticketsLabel": "04 / Ticket system",
+    "ticketsLabel": "04 / Eintrittspreise",
     "ticketsTitle": "Dein Zugang.",
-    "ticketsText": "Alle Ticketinformationen und Buchungsmöglichkeiten findest du hier, sobald der Vorverkauf freigeschaltet ist.",
+    "ticketsText": "Hier findest du unsere Eintrittspreise und Getränkeoptionen. Tickets gibt es ausschließlich vor Ort an der Abendkasse – kein Online-Verkauf.",
     "infoLabel": "05 / Gut zu wissen",
     "infoTitle": "Rave zusammen.",
     "entryTitle": "Ausweis mitbringen",
@@ -75,19 +70,36 @@
     "pageDescription": "Druckkammer – unabhängiges Underground-Rave-Projekt aus dem Landkreis Cloppenburg. Techno, harte Bässe und gemeinsame Nächte."
   },
   "theme": {
-    "background": "#181818",
-    "accent": "#d4d4d4",
-    "text": "#f0f0f0",
-    "muted": "#a9a9a9",
-    "border": "#454545",
-    "panel": "#232323",
-    "card": "#252525",
-    "surface": "#202020",
-    "raised": "#303030",
-    "posterGlow": "#626262",
-    "heroGlow": "#787878",
-    "buttonText": "#101010"
-  }
+    "background": "#101112",
+    "accent": "#d9ff65",
+    "text": "#f2f3ee",
+    "muted": "#a3a7a5",
+    "border": "#3b3e3a",
+    "panel": "#171918",
+    "card": "#1c1e1d",
+    "surface": "#151716",
+    "raised": "#282b28",
+    "posterGlow": "#454b36",
+    "heroGlow": "#485442",
+    "buttonText": "#11130d"
+  },
+  "prices": [
+    {
+      "name": "Normaler Eintritt",
+      "price": "",
+      "description": "Standard-Eintritt zur Veranstaltung."
+    },
+    {
+      "name": "Eintritt mit eigenen Getränken",
+      "price": "",
+      "description": "Eigene Getränke mitbringen (nach Veranstaltungsregeln)."
+    },
+    {
+      "name": "Eintritt inkl. Getränke",
+      "price": "",
+      "description": "Getränke im Eintrittspreis enthalten (Details folgen)."
+    }
+  ]
 }
 </script>
 
@@ -1468,16 +1480,86 @@ tbody tr:hover {
   min-height: 44px;
   padding: 4px;
 }
+
+/* 06 / RAVE SYSTEM — graphite, acid signal, light motion. */
+:root {--display: Impact,'Arial Narrow','Franklin Gothic Heavy',sans-serif;}
+body {background:var(--bg);color:var(--white)}
+.wrap {max-width:1260px;padding-inline:42px}
+.topbar {background:color-mix(in srgb,var(--bg) 92%,transparent);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+.nav {min-height:76px}.brand{letter-spacing:.13em}.brandmark{background:var(--accent);box-shadow:0 0 24px color-mix(in srgb,var(--accent) 20%,transparent)}
+.navlinks a:not(.btn):hover {text-decoration:underline;text-underline-offset:7px}
+.btn {clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));padding:16px 24px;transition:background .22s,transform .22s,box-shadow .22s}
+.btn:hover {transform:translateY(-2px);background:#fff;color:#111}.btn.secondary:hover{background:var(--accent);color:var(--button-text)}
+.light-toggle {border-color:var(--line);color:var(--accent)}
+.hero {min-height:690px;background:#0b0d0c;isolation:isolate;border-color:var(--line)}
+.hero-inner{min-height:690px;padding:70px 0 94px;position:relative;z-index:2}
+.stage {background:radial-gradient(ellipse at 50% 48%,var(--hero-glow),#1c211d 34%,#0a0c0b 72%);z-index:-5}
+.stage:before{background:repeating-linear-gradient(90deg,transparent 0 11.8%,#111713 12% 12.2%,transparent 12.4% 24%),repeating-linear-gradient(0deg,transparent 0 77px,#11171380 79px 81px,transparent 83px 150px)}
+.stage:after{background:linear-gradient(0deg,#101211 0%,transparent 45%,#080a09aa 100%)}
+.beams{z-index:-3;opacity:.38;filter:drop-shadow(0 0 14px var(--accent))}
+.rave-grid{position:absolute;inset:52% -30% -62%;z-index:-4;pointer-events:none;transform:perspective(310px) rotateX(56deg);transform-origin:center top;background:linear-gradient(90deg,#c7ff6522 1px,transparent 1px),linear-gradient(0deg,#c7ff6522 1px,transparent 1px);background-size:72px 52px;mask-image:linear-gradient(transparent,#000 22%,transparent 75%)}
+.rave-orbit{position:absolute;z-index:-2;pointer-events:none;width:min(78vw,650px);aspect-ratio:1;left:50%;top:48%;transform:translate(-50%,-50%);border:1px solid #d5f59d26;border-radius:50%;box-shadow:0 0 0 25px #b5ce8e09,0 0 0 60px #c2ea9c0b,0 0 80px #c8ff6a12,inset 0 0 50px #c8ff6a0d;background:repeating-conic-gradient(from 0deg,transparent 0deg 8deg,#d9ff6517 8deg 8.5deg,transparent 8.5deg 15deg);mask-image:radial-gradient(transparent 46%,#000 47%)}
+.rave-sweep{position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(109deg,transparent 32%,#c9ff630b 42%,#c9ff6333 47%,transparent 56%);opacity:.5;transform:translateX(-22%)}
+.stage-index{position:absolute;top:24px;left:32px;color:#a6b28b;line-height:1.75;z-index:0;opacity:.65;font-size:9px}
+.hero-top{color:var(--accent);border:1px solid #d9ff6540;background:#101411b3;padding:9px 13px;margin-bottom:26px;letter-spacing:.14em}
+.logo{width:min(810px,94%);max-height:300px;object-fit:contain;filter:grayscale(1) drop-shadow(0 0 24px #000);margin-bottom:26px}
+.hero-tag{font-size:clamp(23px,3.8vw,46px);letter-spacing:.065em;line-height:1.05;max-width:850px;text-shadow:0 0 28px #000;margin-bottom:14px}
+.hero-copy{font-size:15px;max-width:610px;color:var(--muted);margin-bottom:29px}
+.hero-edge{color:#a6b28b;font-size:10px;bottom:22px;z-index:3}
+.stripe{height:5px;background:repeating-linear-gradient(135deg,var(--accent) 0 10px,#1b1e19 10px 20px);opacity:.9}
+.signal-strip{display:flex;align-items:center;justify-content:center;gap:22px;height:53px;overflow:hidden;border-bottom:1px solid var(--line);background:#101310;color:var(--accent)}
+.signal-meter{display:flex;align-items:center;gap:3px;height:36px;opacity:.65}.signal-meter i{display:block;width:3px;height:var(--h);max-height:30px;background:var(--accent);transform-origin:center;transform:scaleY(.5)}
+.ticker{background:var(--panel)}.ticker-inner{padding-block:15px}
+.section{padding:94px 0;border-color:var(--line)}.section-label{color:var(--accent);font-weight:bold;letter-spacing:.19em}.section-label:after{background:var(--accent);opacity:.5;width:65px}
+.section h2{letter-spacing:.015em;font-size:clamp(42px,6.3vw,82px);line-height:.98}
+.next{background:radial-gradient(ellipse at 88% 35%,#2c3528 0,transparent 55%),var(--bg)}
+.next-grid{grid-template-columns:1.12fr .88fr;gap:54px;align-items:start}.event-tag{color:var(--accent);border-color:#6b774c;background:#21291a;font-weight:bold}
+.event-meta{border-color:var(--line);background:var(--line)}.event-meta>div{background:var(--card);padding:17px 18px}.event-meta .mono{font-size:10px}.event-meta strong{color:var(--white)}
+.poster{min-height:470px;padding:30px;border:1px solid #68735c;background:radial-gradient(ellipse at 50% 47%,var(--poster-glow),transparent 66%),#181c18;box-shadow:0 18px 65px #0005;position:sticky;top:104px;clip-path:polygon(0 0,calc(100% - 25px) 0,100% 25px,100% 100%,25px 100%,0 calc(100% - 25px))}
+.poster:before{background:repeating-linear-gradient(135deg,#d9ff6510 0 1px,transparent 1px 14px),radial-gradient(circle at center,transparent 0 31%,#c9ff6520 31.3% 31.6%,transparent 32% 42%,#d9ff6515 42.2% 42.6%,transparent 43%)}
+.poster:after{inset:12px;border-color:#c1d69b30}.poster-head{color:var(--muted)}.poster-number{font-size:clamp(84px,13vw,164px);color:var(--accent);text-shadow:3px 4px #0e120d,0 0 28px #d9ff6530}.poster-date{font-size:clamp(30px,4.2vw,50px)}
+.countdown div{border-color:var(--line);background:#171c16;padding:10px 15px}.countdown b{color:var(--accent);font-size:37px}.countdown small{letter-spacing:.12em}
+.lineup-panel{padding:17px;background:#141815;border:1px solid var(--line);border-left:3px solid var(--accent)}.lineup-panel>.mono{margin-bottom:13px}
+.dj-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px}
+.dj-profile{min-width:0;background:#222621;border:1px solid #40473c;overflow:hidden;position:relative;transition:border-color .25s,transform .25s}.dj-profile:hover{border-color:var(--accent);transform:translateY(-3px)}
+.dj-portrait{position:relative;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 30%,#424b38,#171a17 66%),repeating-linear-gradient(135deg,#9991 0 1px,transparent 1px 9px)}
+.dj-portrait:after{content:'';position:absolute;inset:0;pointer-events:none;border:1px solid #b5e58022;background:linear-gradient(0deg,#1117,transparent 38%)}
+.dj-placeholder{font:900 clamp(28px,5vw,58px)/1 var(--display);color:#92a47c;letter-spacing:.06em;opacity:.6}
+.dj-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.25);transition:transform .4s,filter .4s}.dj-profile:hover img{transform:scale(1.05);filter:grayscale(0)}
+.dj-label{padding:10px 11px;overflow-wrap:anywhere;white-space:normal}.dj-label strong{display:block;line-height:1.25;color:var(--white);font-size:15px}.dj-kicker{display:block;font-size:8px;letter-spacing:.12em;color:var(--accent);margin-bottom:5px}
+.dj-mini{display:flex;gap:9px;align-items:center;margin:3px 0 7px}.dj-mini:last-child{margin-bottom:3px}.dj-mini .dj-portrait{flex:0 0 37px;height:37px;aspect-ratio:1;border:1px solid var(--line)}.dj-mini .dj-placeholder{font-size:15px}.dj-mini .dj-label{padding:0}.dj-mini .dj-label strong{font-size:12px;font-weight:600}.dj-cell{min-width:185px;white-space:normal}
+.about{background:#242a23}.about:after{background:linear-gradient(90deg,#111410f5,#111410ba 60%,#11141066)}.warehouse{opacity:.42}.about .manifesto{color:var(--accent);border-left-color:var(--accent)}
+#events{background:var(--surface)}.table-scroll{border-color:var(--line)}th{background:var(--raised);color:var(--accent)}td{border-color:var(--line)}.status.live{border-color:#7c8e50;color:var(--accent);background:#242d1b}.status{border-color:#555d51;background:#292d28}
+.tickets{background:linear-gradient(140deg,#282f25,var(--bg) 65%)}.ticket-box{background:var(--card);border-color:var(--line)}.ticket-box:before{background:repeating-linear-gradient(135deg,var(--accent) 0 10px,#242924 10px 20px)}
+.info-grid article{background:var(--card)}.info-grid article:hover{background:var(--raised)}.footer{background:#0d100e}.foot a:hover,.foot button:hover{color:var(--accent)}
+.editor-panel{border-color:#68745b;padding:26px}.editor-head{border-color:var(--line)}.editor h2,.editor h3{letter-spacing:.045em}.edit-row{border-color:var(--line)}.editor-custom,.editor-help{background:#161916;border-color:var(--line)}
+.dj-editor{padding:14px;background:#131613;border:1px solid var(--line)}.dj-editor p{margin:5px 0 9px}.dj-editor-list{display:grid;gap:8px;margin-bottom:10px}.dj-edit-item{display:grid;grid-template-columns:44px minmax(100px,.8fr) minmax(130px,1.3fr) 40px;gap:8px;align-items:center}.dj-edit-item input{min-width:0}.dj-edit-preview{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);background:#313a2b;color:var(--accent);font:800 14px var(--mono);overflow:hidden}.dj-edit-preview img{width:100%;height:100%;object-fit:cover}.dj-edit-item button{padding:8px;min-height:38px}
+#crewGate{color:var(--white);width:min(460px,calc(100% - 28px));background:#191d18;border:1px solid #758461;padding:26px;box-shadow:0 0 80px #000a}#crewGate::backdrop{background:#070907d9;backdrop-filter:blur(7px)}.gate-top{display:flex;align-items:center;justify-content:space-between;color:var(--accent);gap:10px}#crewGate h2{font:900 48px/1 var(--display);margin:24px 0 12px;letter-spacing:.025em}#crewGate p{font-size:14px;color:var(--muted)}#crewGate .btn{width:100%}#crewGate small{display:block;font-size:11px;color:var(--muted);margin-top:16px}#gateMessage{min-height:20px;margin:9px 0;color:var(--accent)!important}
+/* Continuous low-frequency lighting; no hard flashes. */
+.motion-on .rave-orbit{animation:dk-orbit 36s linear infinite}.motion-on .rave-sweep{animation:dk-sweep 10s ease-in-out infinite alternate}.motion-on .beams{animation:dk-beams 8s ease-in-out infinite alternate}.motion-on .signal-meter i{animation:dk-meter 1.8s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -0.13s)}.motion-on .hero-inner{animation:dk-enter .85s ease-out both}.motion-on .section.in-view>.wrap{animation:dk-reveal .65s ease-out both}.motion-on .dot{animation:dk-dot 2.8s ease-in-out infinite}.motion-on .poster:before{animation:dk-poster 8s ease-in-out infinite alternate}
+@keyframes dk-orbit{to{transform:translate(-50%,-50%) rotate(360deg)}}@keyframes dk-sweep{from{transform:translateX(-32%);opacity:.28}to{transform:translateX(32%);opacity:.65}}@keyframes dk-beams{from{transform:scale(1.02) translateX(-1%);opacity:.28}to{transform:scale(1.12) translateX(1%);opacity:.54}}@keyframes dk-meter{from{transform:scaleY(.35)}to{transform:scaleY(1)}}@keyframes dk-enter{from{transform:translateY(12px);opacity:.65}to{transform:translateY(0);opacity:1}}@keyframes dk-reveal{from{transform:translateY(16px);opacity:.78}to{transform:none;opacity:1}}@keyframes dk-dot{50%{box-shadow:0 0 20px var(--accent)}}@keyframes dk-poster{from{opacity:.45}to{opacity:.9}}
+.motion-off *,.motion-off *::before,.motion-off *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:800px){.wrap{padding-inline:20px}.nav{min-height:64px}.hero,.hero-inner{min-height:555px}.hero-inner{padding:65px 0 77px}.logo{max-height:220px}.hero-tag{font-size:clamp(23px,5.2vw,35px)}.stage-index{display:none}.hero-top{font-size:9px;padding:7px 8px;letter-spacing:.07em}.hero-edge{font-size:8px;bottom:15px}.signal-strip{gap:12px}.signal-strip>.mono{font-size:9px}.signal-meter{gap:2px}.signal-meter i{width:2px}.right-meter{display:none}.section{padding:65px 0}.next-grid{grid-template-columns:1fr;gap:25px}.poster{position:relative;top:auto;min-height:305px}.dj-list{grid-template-columns:repeat(auto-fit,minmax(115px,1fr))}.editor-panel{padding:17px}.dj-edit-item{grid-template-columns:38px minmax(0,1fr) 36px}.dj-edit-item input[data-dj-photo]{grid-column:2/3;grid-row:2}.dj-edit-item button{grid-column:3;grid-row:1/3}.dj-edit-preview{width:38px;height:38px}.brand{letter-spacing:.045em}.btn{padding:13px 15px}.navlinks .btn{padding:9px 11px}}
+@media(max-width:420px){.hero,.hero-inner{min-height:480px}.hero-top{font-size:8px}.hero-copy{font-size:13px}.hero-edge span:last-child{display:none}.dj-list{grid-template-columns:repeat(2,minmax(0,1fr))}.dj-label strong{font-size:13px}.poster{padding:23px}.section h2{font-size:43px}.brand{font-size:12px}.navlinks .btn{padding:7px 8px}.light-toggle{padding:6px}.nav{gap:5px}}
+
+
+/* Admission table and access feedback */
+#gateMessage[data-state="error"]{color:#ff9a94!important;font-weight:700}#gateMessage[data-state="ok"]{color:#c6ff6a!important;font-weight:700}#gateMessage[data-state="pending"]{color:var(--muted)!important}
+#crewToast{position:fixed;z-index:200;right:20px;bottom:20px;max-width:calc(100vw - 40px);padding:14px 19px;background:#20291b;border:1px solid var(--accent);border-left:4px solid var(--accent);color:var(--white);font:700 13px/1.5 var(--mono);box-shadow:0 10px 40px #0009}#crewToast[data-state="error"]{border-color:#ff9a94}
+.price-heading{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:22px 24px;border-bottom:1px solid var(--line)}.price-heading strong{font:900 25px/1.1 var(--display);text-transform:uppercase;letter-spacing:.04em}.price-heading>.muted{margin-left:auto}.price-scroll{overflow:auto}.price-table{min-width:0;width:100%;table-layout:fixed}.price-table th:first-child{width:37%}.price-table th:last-child{width:23%;text-align:right}.price-table td{overflow-wrap:anywhere;vertical-align:middle}.price-table .price-name{font-weight:800;color:var(--white)}.price-table .price-description{color:var(--muted)}.price-table .price-value{text-align:right;font:900 clamp(18px,2.4vw,27px)/1.12 var(--display);color:var(--accent);letter-spacing:.03em}.price-note{padding:15px 24px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.price-fields{grid-template-columns:2fr 1fr}.price-fields .wide{grid-column:1/-1}
+@media(max-width:600px){.price-heading{padding:16px 12px}.price-heading>.muted{margin-left:0}.price-table th,.price-table td{padding:13px 10px;font-size:12px}.price-table .price-value{font-size:18px}.price-table th:first-child{width:35%}.price-table th:last-child{width:25%}.price-note{padding:12px}.price-fields{grid-template-columns:1fr}}
+
 </style>
 </head>
 
 <!-- 03 / PAGE LAYOUT – header and navigation -->
-<body id="top" class="">
-<header class="topbar"><div class="wrap nav"><a class="brand" href="#top" aria-label="Druckkammer Startseite"><span class="brandmark">DK</span> DRUCKKAMMER</a><nav class="navlinks" aria-label="Hauptnavigation"><a class="desktop" href="#about">Die Crew</a><a class="desktop" href="#events">Events</a><a class="btn small" href="#tickets">Tickets ↗</a><button type="button" class="light-toggle" id="lightToggle" aria-pressed="true" title="Lichteffekt an- oder ausschalten">LICHT: AN</button></nav></div></header>
+<body id="top">
+<header class="topbar"><div class="wrap nav"><a class="brand" href="#top" aria-label="Druckkammer Startseite"><span class="brandmark">DK</span> DRUCKKAMMER</a><nav class="navlinks" aria-label="Hauptnavigation"><a class="desktop" href="#about">Die Crew</a><a class="desktop" href="#events">Events</a><a class="btn small" href="#tickets">Eintritt ↗</a><button type="button" class="light-toggle" id="lightToggle" aria-pressed="true" title="Lichteffekt an- oder ausschalten">LICHT: AN</button></nav></div></header>
 <main>
 
 <!-- Hero / logo / lights -->
-<section class="hero" aria-label="Techno Crew's Druckkammer"><div class="stage"></div><svg class="beams" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#dedede" stop-opacity=".04"></stop><stop offset=".8" stop-color="#e3e3e3" stop-opacity=".55"></stop><stop offset="1" stop-color="#f1f1f1" stop-opacity=".8"></stop></linearGradient></defs><g fill="url(#beam)"><path d="M-100 -30L590 510L622 520L-40 -30Z"></path><path d="M240 -30L660 530L678 530L270 -30Z"></path><path d="M520 -30L710 530L723 530L538 -30Z"></path><path d="M860 -30L735 530L751 530L882 -30Z"></path><path d="M1160 -30L798 530L815 530L1190 -30Z"></path><path d="M1540 -30L850 510L882 510L1600 -30Z"></path></g><g stroke="#5c5c5c" stroke-width="2" opacity=".8"><path d="M0 400L720 170L1440 400"></path><path d="M0 480L720 130L1440 480"></path></g></svg><div class="intro-glow"></div>
+<section class="hero" aria-label="Techno Crew's Druckkammer"><div class="stage"></div><svg class="beams" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#dedede" stop-opacity=".04"></stop><stop offset=".8" stop-color="#e3e3e3" stop-opacity=".55"></stop><stop offset="1" stop-color="#f1f1f1" stop-opacity=".8"></stop></linearGradient></defs><g fill="url(#beam)"><path d="M-100 -30L590 510L622 520L-40 -30Z"></path><path d="M240 -30L660 530L678 530L270 -30Z"></path><path d="M520 -30L710 530L723 530L538 -30Z"></path><path d="M860 -30L735 530L751 530L882 -30Z"></path><path d="M1160 -30L798 530L815 530L1190 -30Z"></path><path d="M1540 -30L850 510L882 510L1600 -30Z"></path></g><g stroke="#5c5c5c" stroke-width="2" opacity=".8"><path d="M0 400L720 170L1440 400"></path><path d="M0 480L720 130L1440 480"></path></g></svg><div class="intro-glow"></div><div class="rave-orbit" aria-hidden="true"></div><div class="rave-sweep" aria-hidden="true"></div><div class="rave-grid" aria-hidden="true"></div><div class="stage-index mono" aria-hidden="true">SIGNAL / 001<br>FREQUENCY ACTIVE<br>52° NORTH</div>
 <div class="wrap">
 <div class="hero-inner">
 <div class="hero-top mono" data-copy-tail="heroEyebrow"><span class="dot"></span> Underground / Landkreis Cloppenburg / EST. 12.2026</div>
@@ -1486,7 +1568,7 @@ tbody tr:hover {
 <h1 class="hero-tag" data-copy="heroTitle">Kein Mainstream. Wir sind Underground.</h1><p class="hero-copy" data-copy="heroText">Roh. Laut. Unabhängig. Underground-Techno aus dem Landkreis Cloppenburg – von Ravern für Raver.</p>
 <div class="actions"><a class="btn" href="#next" data-copy="heroEventButton">Nächster Rave ↘</a><a class="btn secondary" href="#about" data-copy="heroAboutButton">Über uns</a></div></div>
 <div class="hero-edge wrap"><span>DK // FREQUENZ 001</span><span>VON RAVERN FÜR RAVER</span><span>52° N / NIEDERSACHSEN</span></div></div></section>
-<div class="stripe"></div>
+<div class="stripe"></div><div class="signal-strip" aria-hidden="true"><div class="signal-meter"><i style="--i:0;--h:13px"></i><i style="--i:1;--h:23px"></i><i style="--i:2;--h:34px"></i><i style="--i:3;--h:17px"></i><i style="--i:4;--h:29px"></i><i style="--i:5;--h:39px"></i><i style="--i:6;--h:19px"></i><i style="--i:7;--h:32px"></i><i style="--i:8;--h:12px"></i><i style="--i:9;--h:24px"></i><i style="--i:10;--h:36px"></i><i style="--i:11;--h:21px"></i><i style="--i:12;--h:13px"></i><i style="--i:13;--h:23px"></i><i style="--i:14;--h:34px"></i><i style="--i:15;--h:17px"></i><i style="--i:16;--h:29px"></i><i style="--i:17;--h:39px"></i><i style="--i:18;--h:19px"></i><i style="--i:19;--h:32px"></i><i style="--i:20;--h:12px"></i><i style="--i:21;--h:24px"></i><i style="--i:22;--h:36px"></i><i style="--i:23;--h:21px"></i></div><span class="mono">TRANSMISSION // UNDERGROUND</span><div class="signal-meter right-meter"><i style="--i:0;--h:13px"></i><i style="--i:1;--h:23px"></i><i style="--i:2;--h:34px"></i><i style="--i:3;--h:17px"></i><i style="--i:4;--h:29px"></i><i style="--i:5;--h:39px"></i><i style="--i:6;--h:19px"></i><i style="--i:7;--h:32px"></i><i style="--i:8;--h:12px"></i><i style="--i:9;--h:24px"></i><i style="--i:10;--h:36px"></i><i style="--i:11;--h:21px"></i><i style="--i:12;--h:13px"></i><i style="--i:13;--h:23px"></i><i style="--i:14;--h:34px"></i><i style="--i:15;--h:17px"></i><i style="--i:16;--h:29px"></i><i style="--i:17;--h:39px"></i><i style="--i:18;--h:19px"></i><i style="--i:19;--h:32px"></i><i style="--i:20;--h:12px"></i><i style="--i:21;--h:24px"></i><i style="--i:22;--h:36px"></i><i style="--i:23;--h:21px"></i></div></div>
 <div class="ticker">
 <div class="wrap ticker-inner mono"><span><span class="red">■</span> UNDERGROUND RAVE COLLECTIVE</span><span><strong>TECHNO</strong> &nbsp; / &nbsp; BASS &nbsp; / &nbsp; COMMUNITY</span><span>EST. DEC 2026</span></div></div>
 
@@ -1529,15 +1611,15 @@ tbody tr:hover {
 <section class="section" id="events"><div class="wrap">
 <div class="section-label mono" data-copy="eventsLabel">03 / Termine</div>
 <div class="table-top"><h2 data-copy="eventsTitle">Alle Events</h2><span class="mono muted" id="eventCount">01 // EVENTS</span></div>
-<div class="table-scroll" tabindex="0" aria-label="Veranstaltungstabelle, horizontal scrollbar"><table><thead><tr><th>Datum</th><th>Veranstaltung</th><th>Ort</th><th>Uhrzeit</th><th>DJ Line-up</th><th>Status</th><th>Tickets</th></tr></thead><tbody id="eventRows"><tr><td class="row-date">16.01.2027</td><td class="row-title">Erster Januar Rave</td><td>49624 Löningen</td><td>22:00</td><td class="dj-cell">Nilstech
+<div class="table-scroll" tabindex="0" aria-label="Veranstaltungstabelle, horizontal scrollbar"><table><thead><tr><th>Datum</th><th>Veranstaltung</th><th>Ort</th><th>Uhrzeit</th><th>DJ Line-up</th><th>Status</th><th>Eintritt</th></tr></thead><tbody id="eventRows"><tr><td class="row-date">16.01.2027</td><td class="row-title">Erster Januar Rave</td><td>49624 Löningen</td><td>22:00</td><td class="dj-cell">Nilstech
 Nikitech</td><td><span class="status live">Angekündigt</span></td><td>Infos folgen</td></tr></tbody></table></div>
 <p style="font-size:12px;margin-top:14px" data-copy="eventsText">Weitere Termine und Details folgen hier.</p></div></section>
 
-<!-- Ticket embed -->
+<!-- Admission prices / Abendkasse -->
 <section class="section tickets" id="tickets"><div class="wrap">
-<div class="section-label mono" data-copy="ticketsLabel">04 / Ticket system</div>
+<div class="section-label mono" data-copy="ticketsLabel">04 / Eintrittspreise</div>
 <h2 data-copy="ticketsTitle">Dein Zugang.</h2>
-<p data-copy="ticketsText">Alle Ticketinformationen und Buchungsmöglichkeiten findest du hier, sobald der Vorverkauf freigeschaltet ist.</p>
+<p data-copy="ticketsText">Hier findest du unsere Eintrittspreise und Getränkeoptionen. Tickets gibt es ausschließlich vor Ort an der Abendkasse – kein Online-Verkauf.</p>
 <div class="ticket-box" id="ticketBox"></div></div></section>
 
 <!-- Visitor information -->
@@ -1550,15 +1632,19 @@ Nikitech</td><td><span class="status live">Angekündigt</span></td><td>Infos fol
 <!-- Footer / editor entry -->
 <footer class="footer"><div class="wrap foot"><div><span class="brand">DRUCKKAMMER <span class="red">//</span> EST. 2026</span><small data-copy="footerText">Unabhängiges Underground-Kollektiv · Landkreis Cloppenburg</small></div><div style="display:flex;gap:18px;flex-wrap:wrap"><a id="legalLink" hidden="">Impressum</a><a id="privacyLink" hidden="">Datenschutz</a><button id="openEditor" type="button">Website bearbeiten</button><a href="#top">Nach oben ↑</a></div></div></footer>
 
-<!-- 04 / BROWSER EDITOR – private local editing only -->
-<div class="editor" id="editor" role="dialog" aria-modal="true" aria-labelledby="editorTitle"><div class="editor-panel"><div class="editor-head"><div><h2 id="editorTitle">Druckkammer / Editor</h2><div class="mono muted">Lokale Bearbeitung · kein Online-Adminbereich</div></div><button class="close" id="closeEditor" aria-label="Editor schließen">×</button></div><p>Bearbeite die Veranstaltungen und Ticket-Einstellungen. Änderungen bleiben in diesem Browser, bis du die aktualisierte HTML-Datei herunterlädst und auf deinem Webspace ersetzt. Es werden keine Zahlungen oder Ticketdaten auf dieser Seite verarbeitet.</p><h3>Events verwalten</h3><details class="editor-help"><summary>Status-Legende / Event status</summary><dl><dt>Angekündigt</dt><dd>Event veröffentlicht. Ticketlinks erscheinen, falls vorhanden.</dd><dt>Vorverkauf</dt><dd>Ticketverkauf läuft. Ticketanbieter separat freischalten.</dd><dt>Ausverkauft</dt><dd>Bleibt als nächster Rave sichtbar; Event-Ticketlinks werden ausgeblendet.</dd><dt>Abgesagt</dt><dd>Bleibt in der Tabelle, kein Countdown oder Event-Ticketlink.</dd><dt>Vergangen</dt><dd>Archivstatus. Wird nach dem Eventdatum automatisch angezeigt.</dd></dl><p>Das Datum bestimmt die Reihenfolge. Statusänderungen steuern nicht den externen Ticketanbieter.</p></details><div id="editRows"></div><button class="btn secondary small" id="addEvent">+ Event hinzufügen</button><details class="editor-custom"><summary>Website-Texte bearbeiten / Website copy</summary><p>Überschriften, Beschreibungen, Motto und weitere sichtbare Texte. Zeilenumbrüche sind möglich.</p><div class="fields" id="copyFields"></div></details><details class="editor-custom"><summary>Farben ändern / Theme colours</summary><p>Die wichtigsten Farben der Website. Standardwerte entsprechen exakt dem bisherigen Grauton-Design.</p><div class="fields" id="themeFields"></div><button type="button" class="btn secondary small" id="resetTheme" style="margin-top:12px">Farben auf Dateivorgaben zurücksetzen</button></details><h3>Ticket-System</h3><div class="fields"><div class="field wide"><label for="ticketEmbed">HTTPS-Embed-URL oder iframe-Code des Anbieters</label><textarea id="ticketEmbed" rows="3" placeholder="https://dein-ticketanbieter.de/... oder &lt;iframe src=...&gt;"></textarea></div><div class="field"><label for="ticketUrl">Direkter Ticket-Link (optional)</label><input id="ticketUrl" type="url" placeholder="https://..."></div><div class="field"><label for="ticketHeight">Iframe-Höhe in Pixeln</label><input id="ticketHeight" type="number" min="350" max="2000" step="50"></div><div class="field"><label for="ticketLabel">Text für Ticket-Link</label><input id="ticketLabel"></div></div><h3>Rechtliche Links (vor Veröffentlichung ergänzen)</h3><div class="fields"><div class="field"><label for="legalUrl">Impressum – HTTPS-URL</label><input id="legalUrl" type="url" placeholder="https://..."></div><div class="field"><label for="privacyUrl">Datenschutz – HTTPS-URL</label><input id="privacyUrl" type="url" placeholder="https://..."></div><div class="field"><label for="editorVisible">Editor in veröffentlichter Website</label><select id="editorVisible"><option value="yes">Anzeigen</option><option value="no">Ausblenden (Aufruf über #edit)</option></select></div></div><div class="editor-actions"><button class="btn" id="saveEdits">Änderungen speichern</button><button class="btn secondary" id="downloadSite">HTML exportieren ↓</button><button class="btn secondary" id="downloadJson">Daten exportieren ↓</button><button class="btn secondary" id="importJson">Daten importieren ↑</button><input id="jsonFile" type="file" accept="application/json,.json" hidden=""></div><div class="editor-message" id="editorMessage" role="status"></div></div></div>
+<dialog id="crewGate" aria-labelledby="gateTitle"><form id="gateForm"><div class="gate-top"><span class="mono">DRUCKKAMMER // CREW ONLY</span><button type="button" class="close" id="gateClose" aria-label="Schließen">×</button></div><h2 id="gateTitle">ACCESS<span class="red">_</span>KEY</h2><p>Passwort eingeben, um den Website-Editor zu öffnen.</p><div class="field"><label for="gatePassword">Crew-Passwort</label><input id="gatePassword" type="password" required autocomplete="off" placeholder="••••••••••••"></div><p id="gateMessage" role="status" aria-live="polite"></p><button class="btn" id="gateSubmit" type="button">Editor entsperren ↗</button><small>Lokaler Editor. Änderungen werden erst nach dem HTML-Upload auf GitHub veröffentlicht.</small></form></dialog>
+<div id="crewToast" role="status" aria-live="polite" hidden></div>
+<!-- 04 / BROWSER EDITOR – password-gated interface; static hosting, not server authentication -->
+<div class="editor" id="editor" role="dialog" aria-modal="true" aria-labelledby="editorTitle"><div class="editor-panel"><div class="editor-head"><div><h2 id="editorTitle">Druckkammer / Editor</h2><div class="mono muted">Crew Access // Lokale Bearbeitung · kein Online-Adminbereich</div></div><button class="close" id="closeEditor" aria-label="Editor schließen">×</button></div><p>Bearbeite die Veranstaltungen und Eintrittspreise. Änderungen bleiben in diesem Browser, bis du die aktualisierte HTML-Datei herunterlädst und auf deinem Webspace ersetzt. Es werden keine Zahlungen oder Ticketdaten auf dieser Seite verarbeitet.</p><h3>Events verwalten</h3><details class="editor-help"><summary>Status-Legende / Event status</summary><dl><dt>Angekündigt</dt><dd>Event veröffentlicht. Details und Eintrittspreise können angezeigt werden.</dd><dt>Vorverkauf</dt><dd>Optionaler Status für einen Vorverkauf vor Ort; kein Online-Verkauf.</dd><dt>Ausverkauft</dt><dd>Bleibt als nächster Rave sichtbar; keine weiteren Eintritte verfügbar.</dd><dt>Abgesagt</dt><dd>Bleibt in der Tabelle, kein Countdown.</dd><dt>Vergangen</dt><dd>Archivstatus. Wird nach dem Eventdatum automatisch angezeigt.</dd></dl><p>Das Datum bestimmt die Reihenfolge. Statusänderungen sind reine Informationen.</p></details><div id="editRows"></div><button class="btn secondary small" id="addEvent">+ Event hinzufügen</button><details class="editor-custom"><summary>Website-Texte bearbeiten / Website copy</summary><p>Überschriften, Beschreibungen, Motto und weitere sichtbare Texte. Zeilenumbrüche sind möglich.</p><div class="fields" id="copyFields"></div></details><details class="editor-custom"><summary>Farben ändern / Theme colours</summary><p>Die wichtigsten Farben der Website. Standardwerte entsprechen dem neuen Underground-Design.</p><div class="fields" id="themeFields"></div><button type="button" class="btn secondary small" id="resetTheme" style="margin-top:12px">Farben auf Dateivorgaben zurücksetzen</button></details><h3>Eintrittspreise / Abendkasse</h3><p>Preise und Getränkeoptionen für die Abendkasse. Freie Texteingabe, z. B. 10 €, Kostenlos oder Preis folgt. Ein leerer Preis wird als „Preis folgt“ angezeigt.</p><div id="priceEditRows"></div><button type="button" class="btn secondary small" id="addPrice">+ Preiskategorie hinzufügen</button>
+<h3>Rechtliche Links (vor Veröffentlichung ergänzen)</h3><div class="fields"><div class="field"><label for="legalUrl">Impressum – HTTPS-URL</label><input id="legalUrl" type="url" placeholder="https://..."></div><div class="field"><label for="privacyUrl">Datenschutz – HTTPS-URL</label><input id="privacyUrl" type="url" placeholder="https://..."></div><div class="field"><label for="editorVisible">Editor in veröffentlichter Website</label><select id="editorVisible"><option value="yes">Anzeigen</option><option value="no">Ausblenden (Aufruf über #edit)</option></select></div></div><div class="editor-actions"><button class="btn" id="saveEdits">Änderungen speichern</button><button class="btn secondary" id="downloadSite">HTML exportieren ↓</button><button class="btn secondary" id="downloadJson">Daten exportieren ↓</button><button class="btn secondary" id="importJson">Daten importieren ↑</button><input id="jsonFile" type="file" accept="application/json,.json" hidden=""></div><div class="editor-message" id="editorMessage" role="status"></div></div></div>
 
 
 <!-- 05 / WEBSITE ENGINE – JavaScript -->
 <script>
 'use strict';
-const $ = id => document.getElementById(id), storageKey = 'druckkammer-site-v1', base = JSON.parse($('siteData').textContent);
-let data = structuredClone(base), draft = null, priorFocus = null, embedLoaded = false;
+const cloneData = x => JSON.parse(JSON.stringify(x));
+const $ = id => document.getElementById(id), storageKey = 'druckkammer-rave-v2', base = JSON.parse($('siteData').textContent);
+let data = cloneData(base), draft = null, priorFocus = null;
 // Event statuses: do not rename without updating the event selection rules.
 const statuses = ['Angekündigt', 'Vorverkauf', 'Ausverkauft', 'Abgesagt', 'Vergangen'];
 const copyLabels = {
@@ -1597,18 +1683,18 @@ const copyLabels = {
     "pageDescription": "Suchmaschinen – Beschreibung"
 };
 const themeFields = {
-    "background": { "label": "Seitenhintergrund", "css": "--bg", "default": "#181818" },
-    "accent": { "label": "Akzent / Buttons", "css": "--accent", "default": "#d4d4d4" },
-    "text": { "label": "Haupttext", "css": "--white", "default": "#f0f0f0" },
-    "muted": { "label": "Sekundärtext", "css": "--muted", "default": "#a9a9a9" },
-    "border": { "label": "Standard-Rahmen", "css": "--line", "default": "#454545" },
-    "panel": { "label": "Flächen / Ticker", "css": "--panel", "default": "#232323" },
-    "card": { "label": "Karten / Eventdetails", "css": "--card", "default": "#252525" },
-    "surface": { "label": "Eventbereich / Hero", "css": "--surface", "default": "#202020" },
-    "raised": { "label": "Tabellenkopf / Editorfelder", "css": "--raised", "default": "#303030" },
-    "posterGlow": { "label": "Eventposter – Licht", "css": "--poster-glow", "default": "#626262" },
-    "heroGlow": { "label": "Hero – Licht", "css": "--hero-glow", "default": "#787878" },
-    "buttonText": { "label": "Button – Schrift", "css": "--button-text", "default": "#101010" }
+    "background": { "label": "Seitenhintergrund", "css": "--bg", "default": "#101112" },
+    "accent": { "label": "Akzent / Buttons", "css": "--accent", "default": "#d9ff65" },
+    "text": { "label": "Haupttext", "css": "--white", "default": "#f2f3ee" },
+    "muted": { "label": "Sekundärtext", "css": "--muted", "default": "#a3a7a5" },
+    "border": { "label": "Standard-Rahmen", "css": "--line", "default": "#3b3e3a" },
+    "panel": { "label": "Flächen / Ticker", "css": "--panel", "default": "#171918" },
+    "card": { "label": "Karten / Eventdetails", "css": "--card", "default": "#1c1e1d" },
+    "surface": { "label": "Eventbereich / Hero", "css": "--surface", "default": "#151716" },
+    "raised": { "label": "Tabellenkopf / Editorfelder", "css": "--raised", "default": "#282b28" },
+    "posterGlow": { "label": "Eventposter – Licht", "css": "--poster-glow", "default": "#454b36" },
+    "heroGlow": { "label": "Hero – Licht", "css": "--hero-glow", "default": "#485442" },
+    "buttonText": { "label": "Button – Schrift", "css": "--button-text", "default": "#11130d" }
 };
 const copyDefaults = {
     "heroTitle": "Kein Mainstream. Wir sind Underground.",
@@ -1625,9 +1711,9 @@ const copyDefaults = {
     "eventsLabel": "03 / Termine",
     "eventsTitle": "Alle Events",
     "eventsText": "Weitere Termine und Details folgen hier.",
-    "ticketsLabel": "04 / Ticket system",
+    "ticketsLabel": "04 / Eintrittspreise",
     "ticketsTitle": "Dein Zugang.",
-    "ticketsText": "Alle Ticketinformationen und Buchungsmöglichkeiten findest du hier, sobald der Vorverkauf freigeschaltet ist.",
+    "ticketsText": "Hier findest du unsere Eintrittspreise und Getränkeoptionen. Tickets gibt es ausschließlich vor Ort an der Abendkasse – kein Online-Verkauf.",
     "infoLabel": "05 / Gut zu wissen",
     "infoTitle": "Rave zusammen.",
     "entryTitle": "Ausweis mitbringen",
@@ -1744,14 +1830,32 @@ function url(v) {
     }
 }
 
+// Images may be direct Discord CDN, Imgur, or other HTTPS image URLs.
+function imageUrl(v) {
+    let value = url(v);
+    if (!value) return '';
+    let u = new URL(value);
+    if (['imgur.com','www.imgur.com'].includes(u.hostname) && /^\/[a-zA-Z0-9]+$/.test(u.pathname)) {
+        // Single-image Imgur page links commonly resolve as direct JPEG links.
+        u.hostname = 'i.imgur.com'; u.pathname += '.jpg';
+    }
+    return u.href;
+}
+function cleanDjImages(input) {
+    return (Array.isArray(input) ? input : []).slice(0,100).map(item => ({name:str(item?.name,150).trim(),url:imageUrl(item?.url)})).filter(item => item.name && item.url);
+}
 function dateOK(v) {
     return /^\d{4}-\d{2}-\d{2}$/.test(v) && !isNaN(new Date(v + 'T00:00:00Z').getTime()) && new Date(v + 'T00:00:00Z').toISOString().slice(0, 10) === v;
 }
 
+function cleanPrices(input) {
+    const source = Array.isArray(input) ? input : (base.prices || []);
+    return source.slice(0,100).map(row=>({name:str(row?.name,120).trim(),price:str(row?.price,60).trim(),description:str(row?.description,400).trim()})).filter(row=>row.name);
+}
 function clean(x) {
     if (!x || !Array.isArray(x.events))
         throw Error('Ungültige Datendatei.');
-    return { events: x.events.slice(0, 200).map((e, i) => ({ id: str(e.id, 12) || String(i + 1).padStart(3, '0'), date: dateOK(e.date) ? e.date : '', title: str(e.title, 120) || 'Neues Event', place: str(e.place, 120), time: str(e.time, 80), status: statuses.includes(e.status) ? e.status : 'Angekündigt', description: str(e.description, 1500), djs: str(e.djs, 1500), ticket: url(e.ticket) })), ticket: { embed: url(x.ticket?.embed), url: url(x.ticket?.url), height: Math.min(2000, Math.max(350, Number(x.ticket?.height) || 650)), label: str(x.ticket?.label, 80) || 'Ticket-System öffnen' }, legal: { impressum: url(x.legal?.impressum), privacy: url(x.legal?.privacy) }, showEditor: x.showEditor !== false, copy: readCopy(x.copy || base.copy), theme: readTheme(x.theme || base.theme) };
+    return { events: x.events.slice(0, 200).map((e, i) => ({ id: str(e.id, 12) || String(i + 1).padStart(3, '0'), date: dateOK(e.date) ? e.date : '', title: str(e.title, 120) || 'Neues Event', place: str(e.place, 120), time: str(e.time, 80), status: statuses.includes(e.status) ? e.status : 'Angekündigt', description: str(e.description, 1500), djs: str(e.djs, 1500), djImages: cleanDjImages(e.djImages), })), prices: cleanPrices(x.prices), legal: { impressum: url(x.legal?.impressum), privacy: url(x.legal?.privacy) }, showEditor: x.showEditor !== false, copy: readCopy(x.copy || base.copy), theme: readTheme(x.theme || base.theme) };
 }
 data = clean(base);
 try {
@@ -1812,6 +1916,26 @@ function featured() {
 function djNames(e) {
     return (e?.djs || '').split(/\n|,/).map(n => n.trim()).filter(Boolean);
 }
+function djPhoto(e, name) {
+    return e?.djImages?.find(item => item.name === name)?.url || '';
+}
+function djCard(e, name, compact = false) {
+    const card = el('div', compact ? 'dj-mini' : 'dj-profile');
+    const portrait = el('div', 'dj-portrait');
+    portrait.append(el('span','dj-placeholder', name.trim().slice(0,2).toUpperCase()));
+    const photo = djPhoto(e,name);
+    if (photo) {
+        const img = el('img'); img.alt = 'DJ ' + name; img.loading = 'lazy'; img.decoding = 'async';
+        img.referrerPolicy = 'no-referrer';
+        img.addEventListener('error', () => img.remove());
+        img.src = photo; portrait.append(img);
+    }
+    card.append(portrait);
+    const label = el('div','dj-label');
+    if (!compact) label.append(el('span','dj-kicker mono','ON DECKS //'));
+    label.append(el('strong','',name)); card.append(label);
+    return card;
+}
 // Render the next event and the event table
 
 function render() {
@@ -1822,7 +1946,7 @@ function render() {
     let names = djNames(ev);
     if (names.length)
         for (let name of names)
-            lineup.append(el('span', 'dj-name', name));
+            lineup.append(djCard(ev,name));
     else
         lineup.append(el('span', 'dj-pending', 'Line-up wird bekannt gegeben.'));
     set('featuredStatus', ev ? '■ ' + ev.status.toUpperCase() : '■ WEITERE TERMINE FOLGEN');
@@ -1831,14 +1955,14 @@ function render() {
     set('featuredDate', ev ? fmtDate(ev.date) : 'Folgt');
     set('featuredPlace', ev?.place || 'Folgt');
     set('featuredTime', ev?.time || 'Wird bekannt gegeben');
-    set('featuredTicket', ev?.status === 'Ausverkauft' ? 'Ausverkauft' : ev && (ev.ticket || data.ticket.url || data.ticket.embed) ? 'Ticketinformationen' : 'Infos folgen');
+    set('featuredTicket', ev?.status === 'Ausverkauft' ? 'Ausverkauft' : ev ? 'Abendkasse' : 'Infos folgen');
     set('posterNumber', ev ? '#' + ev.id : '#---');
     set('posterDate', ev ? fmtDate(ev.date) : 'STAY TUNED');
     set('posterPlace', ev?.place || 'LANDKREIS CLOPPENBURG');
     let fl = $('featuredLink');
-    fl.href = ev?.status === 'Ausverkauft' ? '#events' : ev?.ticket || '#tickets';
-    fl.textContent = ev?.status === 'Ausverkauft' ? 'Alle Events ↘' : 'Zu den Tickets ↗';
-    fl.target = ev?.ticket && ev.status !== 'Ausverkauft' ? '_blank' : '_self';
+    fl.href = ev?.status === 'Ausverkauft' ? '#events' : '#tickets';
+    fl.textContent = ev?.status === 'Ausverkauft' ? 'Alle Events ↘' : 'Eintrittspreise ↗';
+    fl.target = '_self';
     fl.rel = 'noopener noreferrer';
     let rows = $('eventRows');
     rows.replaceChildren();
@@ -1852,7 +1976,10 @@ function render() {
     }
     for (let e of events) {
         let tr = el('tr');
-        tr.append(el('td', 'row-date', fmtDate(e.date)), el('td', 'row-title', e.title), el('td', '', e.place || 'Folgt'), el('td', '', e.time || 'Folgt'), el('td', 'dj-cell', djNames(e).join('\n') || 'Wird bekannt gegeben'));
+        tr.append(el('td', 'row-date', fmtDate(e.date)), el('td', 'row-title', e.title), el('td', '', e.place || 'Folgt'), el('td', '', e.time || 'Folgt'), el('td', 'dj-cell'));
+        const djCell = tr.lastElementChild;
+        if (djNames(e).length) djNames(e).forEach(name => djCell.append(djCard(e,name,true)));
+        else djCell.textContent = 'Wird bekannt gegeben';
         let td = el('td');
         let state = e.date && e.date < berlinToday() && e.status !== 'Abgesagt' ? 'Vergangen' : e.status;
         td.append(el('span', 'status' + (state === 'Vorverkauf' || state === 'Angekündigt' ? ' live' : ''), state));
@@ -1860,12 +1987,8 @@ function render() {
         let t = el('td');
         if (['Ausverkauft', 'Abgesagt', 'Vergangen'].includes(state))
             t.textContent = '—';
-        else if (e.ticket)
-            t.append(link('Tickets ↗', e.ticket));
-        else if (data.ticket.embed || data.ticket.url)
-            t.append(link('Tickets ↘', '#tickets', 'btn secondary small'));
         else
-            t.textContent = 'Infos folgen';
+            t.append(link('Preise ↘', '#tickets', 'btn secondary small'));
         tr.append(t);
         rows.append(tr);
     }
@@ -1881,45 +2004,40 @@ function render() {
     $('openEditor').hidden = !data.showEditor;
     countdown();
 }
-// External ticket integration (click to load)
-
+// Admission price table — no checkout, external provider or payment processing.
 function renderTicket() {
-    let box = $('ticketBox');
-    box.replaceChildren();
-    let t = data.ticket;
-    let placeholder = el('div', 'ticket-placeholder');
-    if (t.embed) {
-        if (!embedLoaded) {
-            placeholder.append(el('strong', '', 'Ticket-System laden'), el('p', '', 'Beim Laden wird eine Verbindung zum externen Ticketanbieter hergestellt.'));
-            let b = el('button', 'btn', 'Ticket-Embed laden ↗');
-            b.onclick = () => {
-                embedLoaded = true;
-                renderTicket();
-            };
-            placeholder.append(b);
-            box.append(placeholder);
-        }
-        else {
-            let f = el('iframe', 'ticket-frame');
-            f.title = 'Externes Ticket-System';
-            f.src = t.embed;
-            f.height = t.height;
-            f.referrerPolicy = 'strict-origin-when-cross-origin';
-            box.append(f);
-        }
-        let foot = el('div', 'ticket-fallback');
-        foot.append(link(t.label + ' ↗', t.url || t.embed, 'btn secondary small'));
-        box.append(foot);
+    const box = $('ticketBox'); box.replaceChildren();
+    const heading=el('div','price-heading');
+    heading.append(el('span','mono red','// ABENDKASSE'),el('strong','','Eintritt & Getränke'),el('span','mono muted','KEIN ONLINE-VERKAUF'));
+    box.append(heading);
+    const scroll=el('div','price-scroll'); const table=el('table','price-table');
+    table.setAttribute('aria-label','Eintrittspreise an der Abendkasse');
+    const head=el('thead'), hr=el('tr'); ['Kategorie','Leistungen / Hinweise','Preis'].forEach(text=>{const th=el('th','',text);th.scope='col';hr.append(th);}); head.append(hr);table.append(head);
+    const body=el('tbody');
+    for (const row of data.prices) {
+        const tr=el('tr');tr.append(el('td','price-name',row.name),el('td','price-description',row.description || '—'),el('td','price-value',row.price || 'Preis folgt'));body.append(tr);
     }
-    else if (t.url) {
-        placeholder.append(el('strong', '', 'Tickets online'), el('p', '', 'Die Buchung erfolgt direkt beim Ticketanbieter.'), link(t.label + ' ↗', t.url));
-        box.append(placeholder);
-    }
-    else {
-        placeholder.append(el('span', 'mono red', '// TICKET SYSTEM'), el('br'), el('strong', '', 'Ticketinfos folgen'), el('p', '', 'Der Vorverkauf ist hier noch nicht eingebunden. Weitere Informationen folgen.'));
-        box.append(placeholder);
-    }
+    if (!data.prices.length) {const tr=el('tr'),td=el('td','','Eintrittspreise werden bekannt gegeben.');td.colSpan=3;tr.append(td);body.append(tr);}
+    table.append(body);scroll.append(table);box.append(scroll);
+    box.append(el('div','price-note','Eintritt ausschließlich vor Ort. Kein Online-Ticketverkauf.'));
 }
+function addPriceRow(row={name:'',price:'',description:''}) {
+    const card=el('div','edit-row price-edit-row');
+    const head=el('div','edit-row-head');head.append(el('strong','mono','PREISKATEGORIE'));
+    const remove=el('button','btn secondary small','Entfernen');remove.type='button';remove.onclick=()=>{if(editorUnlocked)card.remove();};head.append(remove);
+    const grid=el('div','fields price-fields');
+    grid.append(field('Kategorie','name',row.name),field('Preis (z. B. 10 €)','price',row.price),field('Leistungen / Hinweise','description',row.description));
+    card.append(head,grid);$('priceEditRows').append(card);
+}
+function drawPriceEditor() {
+    $('priceEditRows').replaceChildren();draft.prices.forEach(addPriceRow);
+}
+function readPriceEditor() {
+    const rows=[...$('priceEditRows').children].map(card=>Object.fromEntries([...card.querySelectorAll('[data-key]')].map(input=>[input.dataset.key,input.value.trim()])));
+    if (rows.some(row=>!row.name)) throw Error('Eintrittspreise: Bitte für jede Kategorie einen Namen eingeben oder die leere Zeile entfernen.');
+    return cleanPrices(rows);
+}
+
 // Calendar-day countdown (Europe/Berlin)
 
 function countdown() {
@@ -1963,6 +2081,24 @@ function field(label, key, value, type = 'text', opts = null) {
     return div;
 }
 
+function drawDjEditor(event, container) {
+    const panel = el('div','dj-editor field wide');
+    panel.append(el('strong','mono','DJ LINE-UP // BILDER'),el('p','','Pro DJ einen Namen (optional mit Set-Zeit) und einen direkten HTTPS-Bildlink eingeben. Discord-CDN-Links können ablaufen; dauerhaft gehostete Bilder sind zuverlässiger.'));
+    const list = el('div','dj-editor-list');
+    const addRow = (name = '', photo = '') => {
+        const row = el('div','dj-edit-item');
+        const a = el('input'); a.type = 'text'; a.placeholder = 'DJ-Name / Set-Zeit'; a.value = name; a.maxLength=150; a.dataset.djName=''; a.setAttribute('aria-label','DJ-Name / Set-Zeit');
+        const b = el('input'); b.type = 'url'; b.placeholder = 'https://i.imgur.com/...'; b.value = photo; b.dataset.djPhoto=''; b.setAttribute('aria-label','DJ-Bildlink');
+        const preview = el('div','dj-edit-preview'); preview.textContent='DK';
+        const refresh = () => { preview.replaceChildren(); const u=imageUrl(b.value); if(!u) {preview.textContent='DK';return;} const im=el('img'); im.alt='Bildvorschau'; im.referrerPolicy='no-referrer'; im.onerror=()=>{preview.textContent='?';}; im.src=u; preview.append(im); };
+        b.addEventListener('change',refresh); refresh();
+        const remove=el('button','btn secondary small','×'); remove.type='button'; remove.setAttribute('aria-label','DJ entfernen'); remove.onclick=()=>row.remove();
+        row.append(preview,a,b,remove); list.append(row);
+    };
+    djNames(event).forEach(name=>addRow(name,djPhoto(event,name)));
+    const add=el('button','btn secondary small','+ DJ hinzufügen'); add.type='button'; add.onclick=()=>addRow();
+    panel.append(list,add); container.append(panel);
+}
 function drawEditor() {
     let rows = $('editRows');
     rows.replaceChildren();
@@ -1980,23 +2116,101 @@ function drawEditor() {
         };
         head.append(remove);
         let grid = el('div', 'fields');
-        grid.append(field('Event-Nummer', 'id', e.id), field('Datum', 'date', e.date, 'date'), field('Titel', 'title', e.title), field('Ort', 'place', e.place), field('Uhrzeit / Einlass', 'time', e.time), field('Status', 'status', e.status, 'text', statuses), field('Ticket-Link (HTTPS)', 'ticket', e.ticket, 'url'), field('DJ Line-up (ein DJ pro Zeile)', 'djs', e.djs), field('Beschreibung', 'description', e.description));
+        grid.append(field('Event-Nummer', 'id', e.id), field('Datum', 'date', e.date, 'date'), field('Titel', 'title', e.title), field('Ort', 'place', e.place), field('Uhrzeit / Einlass', 'time', e.time), field('Status', 'status', e.status, 'text', statuses), field('Beschreibung', 'description', e.description));
+        drawDjEditor(e,grid);
         r.append(head, grid);
         rows.append(r);
     });
 }
 
+// UI access gate only: this public verifier is NOT a server-side authentication system.
+const crewVerifier = {salt:'bcb6379070a47f11e5c010285b9cf882', iterations:150000, hash:'86dccb434b08d75f6453f36025fdbbe4e2d7be3fd0e16e4a82b087daedcd41fb'};
+let editorUnlocked = false;
+// SHA-256 compression with reusable buffers; fallback when Web Crypto is unavailable
+// (e.g. sandboxed HTML previews). The same PBKDF2 verifier is used in both paths.
+const SHA_K = new Uint32Array([
+  0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+  0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+  0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+  0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+  0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+  0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+  0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+  0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]);
+const SHA_IV = new Uint32Array([0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19]);
+const rotr=(x,n)=>(x>>>n)|(x<<(32-n));
+function shaBlock(state,w,out) {
+    for(let i=16;i<64;i++){const x=w[i-15],y=w[i-2];w[i]=(w[i-16]+(rotr(x,7)^rotr(x,18)^(x>>>3))+w[i-7]+(rotr(y,17)^rotr(y,19)^(y>>>10)))>>>0;}
+    let [a,b,c,d,e,f,g,h]=state;
+    for(let i=0;i<64;i++){const t1=(h+(rotr(e,6)^rotr(e,11)^rotr(e,25))+((e&f)^(~e&g))+SHA_K[i]+w[i])>>>0;const t2=((rotr(a,2)^rotr(a,13)^rotr(a,22))+((a&b)^(a&c)^(b&c)))>>>0;h=g;g=f;f=e;e=(d+t1)>>>0;d=c;c=b;b=a;a=(t1+t2)>>>0;}
+    out[0]=state[0]+a;out[1]=state[1]+b;out[2]=state[2]+c;out[3]=state[3]+d;out[4]=state[4]+e;out[5]=state[5]+f;out[6]=state[6]+g;out[7]=state[7]+h;
+}
+function sha256Bytes(bytes) {
+    const len=Math.ceil((bytes.length+9)/64)*64, padded=new Uint8Array(len);padded.set(bytes);padded[bytes.length]=128;
+    const view=new DataView(padded.buffer);view.setUint32(len-4,bytes.length*8);const state=SHA_IV.slice(),w=new Uint32Array(64);
+    for(let pos=0;pos<len;pos+=64){for(let i=0;i<16;i++)w[i]=view.getUint32(pos+i*4);shaBlock(state,w,state);}
+    const out=new Uint8Array(32),v=new DataView(out.buffer);state.forEach((word,i)=>v.setUint32(i*4,word));return out;
+}
+async function portablePBKDF2(key,salt,iterations) {
+    if(key.length>64)key=sha256Bytes(key);
+    const w=new Uint32Array(64), inner=new Uint32Array(8),outer=new Uint32Array(8),u=new Uint32Array(8),tmp=new Uint32Array(8),result=new Uint32Array(8);
+    function padState(pad,state){w.fill(0);for(let i=0;i<64;i++)w[i>>>2]|=((key[i]||0)^pad)<<(24-8*(i%4));shaBlock(SHA_IV,w,state);}
+    padState(0x36,inner);padState(0x5c,outer);
+    w.fill(0);salt.forEach((x,i)=>w[i>>>2]|=x<<(24-8*(i%4)));const n=salt.length+3;w[n>>>2]|=1<<(24-8*(n%4));w[(n+1)>>>2]|=128<<(24-8*((n+1)%4));w[15]=(64+salt.length+4)*8;shaBlock(inner,w,tmp);
+    function digestBlock(state,input,out){w.set(input,0);w.fill(0,8,16);w[8]=0x80000000;w[15]=768;shaBlock(state,w,out);}
+    digestBlock(outer,tmp,u);result.set(u);
+    for(let i=1;i<iterations;i++){digestBlock(inner,u,tmp);digestBlock(outer,tmp,u);for(let j=0;j<8;j++)result[j]^=u[j];if(i%10000===0)await new Promise(r=>setTimeout(r,0));}
+    return Array.from(result,n=>n.toString(16).padStart(8,'0')).join('');
+}
+async function verifyCrewPassword(password) {
+    const keyBytes=new TextEncoder().encode(password),salt=Uint8Array.from(crewVerifier.salt.match(/../g),v=>parseInt(v,16));
+    if (globalThis.crypto?.subtle) {
+        try {const key=await crypto.subtle.importKey('raw',keyBytes,'PBKDF2',false,['deriveBits']);const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:crewVerifier.iterations},key,256);return Array.from(new Uint8Array(bits),v=>v.toString(16).padStart(2,'0')).join('')===crewVerifier.hash;} catch { /* use portable fallback */ }
+    }
+    return await portablePBKDF2(keyBytes,salt,crewVerifier.iterations)===crewVerifier.hash;
+}
+let gateAttempt=0, toastTimer;
+function gateNotice(message,state) {const node=$('gateMessage');node.textContent=message;node.dataset.state=state;}
+function crewToast(message,state='ok') {const node=$('crewToast');node.textContent=message;node.dataset.state=state;node.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{node.hidden=true;node.textContent='';},4200);}
+function clearEditHash(){if(location.hash==='#edit')try{history.replaceState(null,'',location.pathname+location.search);}catch{}}
 function openEditor() {
+    if (editorUnlocked) return showEditor();
+    if ($('crewGate').open) return;
+    priorFocus = document.activeElement;
+    $('gatePassword').value=''; gateNotice('','');$('gateSubmit').disabled=false;
+    try{$('crewGate').showModal();}catch{$('crewGate').setAttribute('open','');}
+    $('gatePassword').focus();
+}
+function closeGate(){if($('crewGate').open){try{$('crewGate').close();}catch{$('crewGate').removeAttribute('open');}}}
+$('gateClose').onclick = closeGate;
+$('crewGate').addEventListener('close',()=>{
+    gateAttempt++;$('gateSubmit').disabled=false;$('gatePassword').value='';
+    if (!editorUnlocked) clearEditHash();
+    if (!editorUnlocked && priorFocus?.isConnected) priorFocus.focus();
+});
+async function submitGate(e) {
+    e?.preventDefault(); const btn=$('gateSubmit');if(btn.disabled||!$('crewGate').open)return;
+    const password=$('gatePassword').value;if(!password){gateNotice('Bitte Passwort eingeben.','error');$('gatePassword').focus();return;}
+    const attempt=++gateAttempt;btn.disabled=true;gateNotice('Prüfe Zugang …','pending');
+    try {
+        const ok=await verifyCrewPassword(password);
+        if (!$('crewGate').open || attempt!==gateAttempt) return;
+        if (!ok) {gateNotice('✕ Falsches Passwort. Bitte erneut versuchen.','error');$('gatePassword').select();return;}
+        editorUnlocked=true;gateNotice('✓ Passwort korrekt. Zugang gewährt.','ok');closeGate();showEditor();crewToast('✓ Passwort korrekt – Editor entsperrt.');
+    } catch(err) {editorUnlocked=false;gateNotice('Zugang konnte nicht geprüft werden. Bitte erneut versuchen.','error');console.error(err);} finally {if(attempt===gateAttempt)btn.disabled=false;}
+}
+$('gateSubmit').addEventListener('click',submitGate);
+$('gateForm').addEventListener('submit',submitGate);
+$('gatePassword').addEventListener('keydown',e=>{if(e.key==='Enter')submitGate(e);});
+
+function showEditor() {
+    if (!editorUnlocked) return;
     if ($('editor').classList.contains('open'))
         return;
-    priorFocus = document.activeElement;
-    draft = structuredClone(data);
+    draft = cloneData(data);
     drawEditor();
     drawCustomEditor();
-    $('ticketEmbed').value = draft.ticket.embed;
-    $('ticketUrl').value = draft.ticket.url;
-    $('ticketHeight').value = draft.ticket.height;
-    $('ticketLabel').value = draft.ticket.label;
+    drawPriceEditor();
     $('legalUrl').value = draft.legal.impressum;
     $('privacyUrl').value = draft.legal.privacy;
     $('editorVisible').value = draft.showEditor ? 'yes' : 'no';
@@ -2010,9 +2224,14 @@ function closeEditor() {
     if (!$('editor').classList.contains('open'))
         return;
     $('editor').classList.remove('open');
+    editorUnlocked = false;
+    draft = null;
+    $('editRows').replaceChildren();
+    $('copyFields').replaceChildren();
+    $('themeFields').replaceChildren();
+    $('priceEditRows').replaceChildren();
     document.body.style.overflow = '';
-    if (location.hash === '#edit')
-        history.replaceState(null, '', location.pathname + location.search);
+    clearEditHash();
     if (priorFocus?.isConnected)
         priorFocus.focus();
 }
@@ -2022,27 +2241,13 @@ function readEditor() {
         let e = draft.events[Number(r.dataset.index)];
         for (let input of r.querySelectorAll('[data-key]'))
             e[input.dataset.key] = input.value;
+        const artists = [...r.querySelectorAll('.dj-edit-item')].map(row=>({name:row.querySelector('[data-dj-name]').value.trim(),url:row.querySelector('[data-dj-photo]').value.trim()}));
+        e.djs=artists.filter(a=>a.name).map(a=>a.name).join('\n');
+        e.djImages=artists.filter(a=>a.url);
     }
     return draft;
 }
-// Validate ticket URLs / iframe input
-
-function extractEmbed(v) {
-    v = v.trim();
-    if (!v)
-        return '';
-    if (v.startsWith('<')) {
-        let doc = new DOMParser().parseFromString(v, 'text/html');
-        v = doc.querySelector('iframe')?.getAttribute('src') || '';
-        if (!v)
-            throw Error('Bitte einen iframe-Code mit src oder eine HTTPS-URL verwenden. Script-Widgets werden nicht automatisch ausgeführt.');
-    }
-    let u = url(v);
-    if (!u)
-        throw Error('Die Embed-URL muss mit https:// beginnen.');
-    return u;
-}
-
+// Validate optional HTTPS links
 function validateOptional(v, label) {
     if (v.trim() && !url(v))
         throw Error(label + ' muss eine gültige HTTPS-URL sein.');
@@ -2057,9 +2262,12 @@ function collect() {
             throw Error('Event ' + (i + 1) + ': Bitte einen Titel eingeben.');
         if (e.date && !dateOK(e.date))
             throw Error('Event ' + (i + 1) + ': Ungültiges Datum.');
-        e.ticket = validateOptional(e.ticket, 'Event ' + (i + 1) + ' Ticket-Link');
+        for (const artist of e.djImages || []) {
+            if (!artist.name) throw Error('Event ' + (i+1) + ': Bitte DJ-Namen zum Bild eingeben.');
+            validateOptional(artist.url,'DJ-Bildlink (' + artist.name + ')');
+        }
     }
-    draft.ticket = { embed: extractEmbed($('ticketEmbed').value), url: validateOptional($('ticketUrl').value, 'Ticket-Link'), height: Number($('ticketHeight').value), label: $('ticketLabel').value };
+    draft.prices = readPriceEditor();
     draft.legal = { impressum: validateOptional($('legalUrl').value, 'Impressum'), privacy: validateOptional($('privacyUrl').value, 'Datenschutz') };
     draft.showEditor = $('editorVisible').value === 'yes';
     return clean(draft);
@@ -2067,12 +2275,11 @@ function collect() {
 // Save locally / export portable HTML and JSON
 
 function save() {
+    if (!editorUnlocked || !draft) return false;
     try {
         let next = collect();
-        if (next.ticket.embed !== data.ticket.embed)
-            embedLoaded = false;
         data = next;
-        draft = structuredClone(data);
+        draft = cloneData(data);
         let msg = 'Gespeichert. Für alle Besucher: HTML exportieren und hochladen.';
         try {
             localStorage.setItem(storageKey, JSON.stringify({ base: JSON.stringify(base), data }));
@@ -2091,6 +2298,7 @@ function save() {
 }
 
 function download(name, content, type) {
+    if (!editorUnlocked) return;
     let blob = new Blob([content], { type }), a = document.createElement('a');
     let u = URL.createObjectURL(blob);
     a.href = u;
@@ -2107,11 +2315,19 @@ function exportHTML() {
     let root = document.documentElement.cloneNode(true);
     root.querySelector('#siteData').textContent = '\n' + JSON.stringify(data, null, 2).replace(/</g, '\\u003c') + '\n';
     root.querySelector('#editor').classList.remove('open');
+    root.querySelector('#crewGate').removeAttribute('open');
+    root.querySelector('#gatePassword').removeAttribute('value');
+    root.querySelector('#gateMessage').textContent='';
+    root.querySelector('#gateSubmit').removeAttribute('disabled');
     root.querySelector('body').removeAttribute('style');
     root.querySelector('body').classList.remove('motion-on', 'motion-off');
     root.querySelector('#editRows').replaceChildren();
     root.querySelector('#copyFields').replaceChildren();
     root.querySelector('#themeFields').replaceChildren();
+    root.querySelector('#priceEditRows').replaceChildren();
+    root.querySelector('#crewToast').hidden=true;
+    root.querySelector('#crewToast').textContent='';
+    root.querySelector('#gateMessage').removeAttribute('data-state');
     for (const d of root.querySelectorAll('#editor details'))
         d.removeAttribute('open');
     root.querySelector('#ticketBox').replaceChildren();
@@ -2150,11 +2366,13 @@ document.addEventListener('keydown', e => {
     }
 });
 $('addEvent').onclick = () => {
+    if (!editorUnlocked) return;
     readEditor();
     let n = Math.max(0, ...draft.events.map(e => Number(e.id) || 0)) + 1;
-    draft.events.push({ id: String(n).padStart(3, '0'), date: '', title: '', place: '', time: '', status: 'Angekündigt', description: '', djs: '', ticket: '' });
+    draft.events.push({ id: String(n).padStart(3, '0'), date: '', title: '', place: '', time: '', status: 'Angekündigt', description: '', djs: '', djImages: [] });
     drawEditor();
 };
+$('addPrice').onclick = () => {if(editorUnlocked && draft)addPriceRow();};
 $('resetTheme').onclick = () => {
     for (const node of $('themeFields').querySelectorAll('[data-theme-key]'))
         node.value = readTheme(base.theme)[node.dataset.themeKey];
@@ -2165,20 +2383,18 @@ $('downloadJson').onclick = () => {
     if (save())
         download('druckkammer-events.json', JSON.stringify(data, null, 2), 'application/json');
 };
-$('importJson').onclick = () => $('jsonFile').click();
+$('importJson').onclick = () => { if(editorUnlocked) $('jsonFile').click(); };
 $('jsonFile').onchange = async (e) => {
     try {
         let f = e.target.files[0];
         if (!f)
             return;
         let obj = clean(JSON.parse(await f.text()));
+        if(!editorUnlocked) return;
         draft = obj;
         drawEditor();
         drawCustomEditor();
-        $('ticketEmbed').value = obj.ticket.embed;
-        $('ticketUrl').value = obj.ticket.url;
-        $('ticketHeight').value = obj.ticket.height;
-        $('ticketLabel').value = obj.ticket.label;
+        drawPriceEditor();
         $('legalUrl').value = obj.legal.impressum;
         $('privacyUrl').value = obj.legal.privacy;
         $('editorVisible').value = obj.showEditor ? 'yes' : 'no';
@@ -2218,6 +2434,11 @@ $('lightToggle').onclick = () => {
 };
 applyMotion();
 render();
+if ('IntersectionObserver' in window) {
+    const reveal = new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in-view');reveal.unobserve(entry.target);}}),{threshold:0.08});
+    document.querySelectorAll('main .section').forEach(section=>reveal.observe(section));
+}
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', e=>{if(e.matches){motion=false;applyMotion();}});
 if (location.hash === '#edit')
     openEditor();
 window.addEventListener('hashchange', () => {
