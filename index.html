@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de"><head>
+<html lang="de" data-dk-mode="loading"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0e0e0e"><meta name="description" content="Druckkammer – unabhängiges Underground-Rave-Projekt aus dem Landkreis Cloppenburg. Techno, harte Bässe und gemeinsame Nächte.">
 <title>Druckkammer — Underground Techno Crew</title>
@@ -29,11 +29,23 @@
       "djImages": []
     }
   ],
-  "legal": {
-    "impressum": "",
-    "privacy": ""
-  },
-  "showEditor": true,
+  "prices": [
+    {
+      "name": "Normaler Eintritt",
+      "price": "",
+      "description": "Standard-Eintritt zur Veranstaltung."
+    },
+    {
+      "name": "Eintritt mit eigenen Getränken",
+      "price": "",
+      "description": "Eigene Getränke mitbringen (nach Veranstaltungsregeln)."
+    },
+    {
+      "name": "Eintritt inkl. Getränke",
+      "price": "",
+      "description": "Getränke im Eintrittspreis enthalten (Details folgen)."
+    }
+  ],
   "copy": {
     "heroTitle": "Kein Mainstream. Wir sind Underground.",
     "heroText": "Roh. Laut. Unabhängig. Underground-Techno aus dem Landkreis Cloppenburg – von Ravern für Raver.",
@@ -83,30 +95,18 @@
     "heroGlow": "#485442",
     "buttonText": "#11130d"
   },
-  "prices": [
-    {
-      "name": "Normaler Eintritt",
-      "price": "",
-      "description": "Standard-Eintritt zur Veranstaltung."
-    },
-    {
-      "name": "Eintritt mit eigenen Getränken",
-      "price": "",
-      "description": "Eigene Getränke mitbringen (nach Veranstaltungsregeln)."
-    },
-    {
-      "name": "Eintritt inkl. Getränke",
-      "price": "",
-      "description": "Getränke im Eintrittspreis enthalten (Details folgen)."
-    }
-  ],
   "season": {
     "mode": "off",
     "holiday": "christmas",
     "intensity": 50
   },
   "announcements": [],
-  "shopUrl": ""
+  "legal": {
+    "impressum": "",
+    "privacy": ""
+  },
+  "showEditor": false,
+  "shopUrl": "https://tickets.druckkammer.eu"
 }
 </script>
 
@@ -1562,10 +1562,22 @@ body {background:var(--bg);color:var(--white)}
 #seasonLayer{position:fixed;inset:0;pointer-events:none;z-index:25;overflow:hidden}.season-particle{position:absolute;left:var(--x);top:-50px;font-size:var(--size);color:#e5e5e5;opacity:.46;animation:dk-season-fall var(--dur) linear var(--delay) infinite;will-change:transform}#seasonLayer[data-holiday="easter"] .season-particle{opacity:.42;animation-name:dk-egg-bounce;animation-timing-function:ease-in-out}#seasonLayer[data-holiday="newyear"] .season-particle,#seasonLayer[data-holiday="silvester"] .season-particle{animation-name:dk-firework;color:#d9ff65}@keyframes dk-season-fall{0%{transform:translate(0,-10vh) rotate(0)}100%{transform:translate(var(--drift),115vh) rotate(230deg)}}@keyframes dk-egg-bounce{0%{transform:translate(0,-10vh) rotate(-20deg)}45%{transform:translate(var(--drift),85vh) rotate(30deg)}65%{transform:translate(0,45vh) rotate(-20deg)}90%,100%{transform:translate(var(--drift),115vh) rotate(70deg)}}@keyframes dk-firework{0%{transform:translateY(90vh) scale(.5);opacity:0}50%{transform:translate(var(--drift),30vh) scale(1.6);opacity:.5}100%{transform:translateY(10vh) scale(.8);opacity:0}}.motion-off #seasonLayer{display:none}@media(prefers-reduced-motion:reduce){#seasonLayer{display:none!important}}
 #announcementDialog{width:min(560px,calc(100% - 32px));max-height:90vh;overflow:auto;background:var(--card);color:var(--white);border:1px solid var(--accent);padding:24px;box-shadow:0 0 70px #000b}#announcementDialog::backdrop{background:#000c;backdrop-filter:blur(4px)}.announcement-top{display:flex;align-items:center;justify-content:space-between;gap:12px}#announcementTitle{font:900 clamp(28px,6vw,48px)/1 var(--display);text-transform:uppercase;overflow-wrap:anywhere}#announcementText{white-space:pre-wrap;overflow-wrap:anywhere}#announcementImage{width:100%;max-height:240px;object-fit:cover;margin-top:12px}#announcementButton{margin-top:20px}#announcementCountdown{margin-bottom:14px}.early-bird-link{padding:24px;border-top:1px solid var(--line);background:var(--card)}.early-bird-link strong{font:900 28px var(--display);color:var(--accent)}
 </style>
+<!-- DK_WEBSITE_CONTROL_V1 -->
+<style>
+html[data-dk-mode] body > :not(#dkSiteGate):not(script):not(style){display:none!important}
+#dkSiteGate[hidden]{display:none!important}
+#dkSiteGate{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:32px;background:radial-gradient(ellipse at 75% 0,#303b23,transparent 55%),#101210;color:#f2f3ee;font:16px/1.6 system-ui,sans-serif}
+#dkSiteGate .dk-gate-card{width:min(100%,700px);border:1px solid #485442;background:#171918;padding:clamp(24px,6vw,64px);box-shadow:0 20px 70px #0006}
+#dkSiteGate h1{font-size:clamp(34px,7vw,80px);line-height:1.04;margin:16px 0;letter-spacing:-.04em;overflow-wrap:anywhere}#dkSiteGate p{white-space:pre-line;overflow-wrap:anywhere}#dkSiteGate a{color:#d9ff65;margin-right:18px}#dkSiteGate .dk-gate-brand{color:#d9ff65;letter-spacing:.13em;font-weight:800;font-size:13px}
+#openEditor,#editor,#crewGate,#crewToast{display:none!important}
+.dk-live-ticket-panel{margin:18px 0;display:grid;gap:12px}.dk-live-event{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:10px}.dk-live-event h3{margin:0;color:var(--white);font:900 24px/1.1 var(--display);overflow-wrap:anywhere}.dk-live-meta,.dk-live-note{font-size:13px;opacity:.82;margin:0}.dk-live-row{padding:12px;border:1px solid var(--line);display:grid;gap:7px}.dk-live-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}.dk-live-price{color:var(--accent);font-weight:800;white-space:nowrap}.dk-live-status{font-size:12px;font-weight:700;color:var(--accent)}.dk-live-status[data-state=closed],.dk-live-status[data-state=soldout]{color:#eaa4a4}.dk-live-track{height:5px;background:#8883;overflow:hidden}.dk-live-fill{display:block;height:100%;background:var(--accent)}
+</style>
+
 </head>
 
 <!-- 03 / PAGE LAYOUT – header and navigation -->
-<body id="top">
+<body id="top"><section id="dkSiteGate" role="status" aria-live="polite"><div class="dk-gate-card"><div class="dk-gate-brand">TECHNO CREW // DRUCKKAMMER</div><h1 id="dkGateTitle">VERBINDUNG WIRD HERGESTELLT.</h1><p id="dkGateMessage">Der aktuelle Website-Status wird geladen.</p><div id="dkGateLegal"></div><noscript>Bitte JavaScript aktivieren, um den aktuellen Website-Status abzurufen.</noscript></div></section>
+
 <header class="topbar"><div class="wrap nav"><a class="brand" href="#top" aria-label="Druckkammer Startseite"><span class="brandmark">DK</span> DRUCKKAMMER</a><nav class="navlinks" aria-label="Hauptnavigation"><a class="desktop" href="#about">Die Crew</a><a class="desktop" href="#events">Events</a><a class="btn small" href="#tickets">Eintritt ↗</a><button type="button" class="light-toggle" id="lightToggle" aria-pressed="true" title="Lichteffekt an- oder ausschalten">LICHT: AN</button></nav></div></header>
 <main>
 
@@ -1877,7 +1889,7 @@ function renderSeason(force=false){const s=data.season,host=$('seasonLayer');con
 function berlinEpoch(v){if(!v||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(v))return NaN;let wanted=Date.parse(v+'Z'),t=wanted;const fmt=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});for(let i=0;i<3;i++){let actual=Date.parse(fmt.format(new Date(t)).replace(' ','T')+'Z');t+=wanted-actual;}return fmt.format(new Date(t)).replace(' ','T')===v?t:NaN;}
 let announcementTimer,shown=new Set();
 function showAnnouncement(p,preview=false){let d=$('announcementDialog');if(d.open)return;set('announcementTitle',p.title||'DRUCKKAMMER');set('announcementText',p.text);let im=$('announcementImage');im.hidden=!p.image;im.removeAttribute('src');if(p.image)im.src=p.image;let a=$('announcementButton');a.hidden=!(p.target&&p.button);a.href=p.target||'#top';a.textContent=p.button;const target=berlinEpoch(p.deadline);function tick(){let box=$('announcementCountdown');box.replaceChildren();box.hidden=!Number.isFinite(target);if(!Number.isFinite(target))return;let sec=Math.max(0,Math.ceil((target-Date.now())/1000));for(let [n,label] of [[Math.floor(sec/86400),'TAGE'],[Math.floor(sec/3600)%24,'STD'],[Math.floor(sec/60)%60,'MIN'],[sec%60,'SEK']]){let cell=el('div');cell.append(el('b','',String(n).padStart(2,'0')),el('small','',label));box.append(cell);}}tick();clearInterval(announcementTimer);announcementTimer=setInterval(tick,1000);d.showModal();if(!preview){shown.add(p.id);try{const storage=p.frequency==='once'?localStorage:sessionStorage;if(p.frequency!=='visit')storage.setItem('dk-popup-'+p.id,JSON.stringify(p));}catch{}}}
-function nextAnnouncement(){if($('announcementDialog').open||$('crewGate').open||$('editor').classList.contains('open'))return;let now=Date.now();for(let p of data.announcements){if(!p.enabled||shown.has(p.id)||p.start&&!(berlinEpoch(p.start)<=now)||p.end&&!(berlinEpoch(p.end)>now))continue;try{if(p.frequency!=='visit'&&(p.frequency==='once'?localStorage:sessionStorage).getItem('dk-popup-'+p.id)===JSON.stringify(p))continue;}catch{}showAnnouncement(p);break;}}
+function nextAnnouncement(){if(document.documentElement.hasAttribute("data-dk-mode"))return;if($('announcementDialog').open||$('crewGate').open||$('editor').classList.contains('open'))return;let now=Date.now();for(let p of data.announcements){if(!p.enabled||shown.has(p.id)||p.start&&!(berlinEpoch(p.start)<=now)||p.end&&!(berlinEpoch(p.end)>now))continue;try{if(p.frequency!=='visit'&&(p.frequency==='once'?localStorage:sessionStorage).getItem('dk-popup-'+p.id)===JSON.stringify(p))continue;}catch{}showAnnouncement(p);break;}}
 function popupRow(p={id:globalThis.crypto?.randomUUID?.()||'p-'+Date.now()+'-'+Math.random(),enabled:false,title:'',text:'',image:'',button:'',target:'',start:'',end:'',deadline:'',frequency:'session'}){let card=el('div','edit-row popup-row');card.dataset.id=p.id;let head=el('div','edit-row-head'),remove=el('button','btn secondary small','Entfernen');remove.type='button';remove.onclick=()=>card.remove();head.append(el('strong','mono','ANKÜNDIGUNG'),remove);let grid=el('div','fields');grid.append(field('Aktiv','enabled',p.enabled?'yes':'no','text',['yes','no']),field('Titel','title',p.title),field('Text','description',p.text),field('Bild-URL (HTTPS)','image',p.image),field('Button-Text','button',p.button),field('Button-Ziel (HTTPS oder #tickets)','target',p.target),field('Anzeigen ab (Berlin)','start',p.start,'datetime-local'),field('Anzeigen bis (Berlin)','end',p.end,'datetime-local'),field('Countdown bis (Berlin)','deadline',p.deadline,'datetime-local'),field('Häufigkeit: visit / session / once','frequency',p.frequency,'text',['visit','session','once']));let preview=el('button','btn secondary small','Vorschau');preview.type='button';preview.onclick=()=>{try{showAnnouncement(readPopup(card),true)}catch(e){set('editorMessage',e.message)}};card.append(head,grid,preview);$('popupRows').append(card);}
 function readPopup(card){let x=Object.fromEntries([...card.querySelectorAll('[data-key]')].map(n=>[n.dataset.key,n.value]));x.id=card.dataset.id;x.enabled=x.enabled==='yes';x.text=x.description;for(let k of ['start','end','deadline'])if(x[k]&&!Number.isFinite(berlinEpoch(x[k])))throw Error('Pop-up: Ungültige Uhrzeit (Berlin).');if(x.start&&x.end&&berlinEpoch(x.end)<=berlinEpoch(x.start))throw Error('Pop-up: Ende muss nach Beginn liegen.');if(x.image&&!imageUrl(x.image))throw Error('Pop-up: HTTPS-Bildlink erforderlich.');if(x.target&&!url(x.target)&&!['#events','#tickets','#about'].includes(x.target))throw Error('Pop-up: Ungültiger Button-Link.');return cleanAnnouncements([x])[0];}
 function drawExtras(){let s=draft.season;$('seasonMode').value=s.mode;$('seasonHoliday').value=s.holiday;$('seasonIntensity').value=s.intensity;$('seasonIntensityValue').textContent=s.intensity+'%';$('popupRows').replaceChildren();draft.announcements.forEach(popupRow);$('shopUrl').value=draft.shopUrl;}
@@ -1888,17 +1900,7 @@ function clean(x) {
         throw Error('Ungültige Datendatei.');
     return { events: x.events.slice(0, 200).map((e, i) => ({ id: str(e.id, 12) || String(i + 1).padStart(3, '0'), date: dateOK(e.date) ? e.date : '', title: str(e.title, 120) || 'Neues Event', place: str(e.place, 120), time: str(e.time, 80), status: statuses.includes(e.status) ? e.status : 'Angekündigt', description: str(e.description, 1500), djs: str(e.djs, 1500), djImages: cleanDjImages(e.djImages), })), prices: cleanPrices(x.prices), legal: { impressum: url(x.legal?.impressum), privacy: url(x.legal?.privacy) }, showEditor: x.showEditor !== false, copy: readCopy(x.copy || base.copy), theme: readTheme(x.theme || base.theme), season: cleanSeason(x.season), announcements: cleanAnnouncements(x.announcements), shopUrl: url(x.shopUrl) };
 }
-data = clean(base);
-try {
-    let saved = localStorage.getItem(storageKey);
-    if (saved) {
-        let obj = JSON.parse(saved);
-        if (sameBase(obj.base))
-            data = clean(obj.data);
-    }
-}
-catch {
-}
+data = clean({...base,showEditor:false,shopUrl:"https://tickets.druckkammer.eu"});
 // DOM helpers and event ordering
 
 function el(tag, cls, txt) {
@@ -2156,7 +2158,7 @@ function drawEditor() {
 }
 
 // UI access gate only: this public verifier is NOT a server-side authentication system.
-const crewVerifier = {salt:'bcb6379070a47f11e5c010285b9cf882', iterations:150000, hash:'86dccb434b08d75f6453f36025fdbbe4e2d7be3fd0e16e4a82b087daedcd41fb'};
+const crewVerifier = null; // Legacy local password removed.
 let editorUnlocked = false;
 // SHA-256 compression with reusable buffers; fallback when Web Crypto is unavailable
 // (e.g. sandboxed HTML previews). The same PBKDF2 verifier is used in both paths.
@@ -2194,18 +2196,12 @@ async function portablePBKDF2(key,salt,iterations) {
     for(let i=1;i<iterations;i++){digestBlock(inner,u,tmp);digestBlock(outer,tmp,u);for(let j=0;j<8;j++)result[j]^=u[j];if(i%10000===0)await new Promise(r=>setTimeout(r,0));}
     return Array.from(result,n=>n.toString(16).padStart(8,'0')).join('');
 }
-async function verifyCrewPassword(password) {
-    const keyBytes=new TextEncoder().encode(password),salt=Uint8Array.from(crewVerifier.salt.match(/../g),v=>parseInt(v,16));
-    if (globalThis.crypto?.subtle) {
-        try {const key=await crypto.subtle.importKey('raw',keyBytes,'PBKDF2',false,['deriveBits']);const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt,iterations:crewVerifier.iterations},key,256);return Array.from(new Uint8Array(bits),v=>v.toString(16).padStart(2,'0')).join('')===crewVerifier.hash;} catch { /* use portable fallback */ }
-    }
-    return await portablePBKDF2(keyBytes,salt,crewVerifier.iterations)===crewVerifier.hash;
-}
+async function verifyCrewPassword(){return false;}
 let gateAttempt=0, toastTimer;
 function gateNotice(message,state) {const node=$('gateMessage');node.textContent=message;node.dataset.state=state;}
 function crewToast(message,state='ok') {const node=$('crewToast');node.textContent=message;node.dataset.state=state;node.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{node.hidden=true;node.textContent='';},4200);}
 function clearEditHash(){if(location.hash==='#edit')try{history.replaceState(null,'',location.pathname+location.search);}catch{}}
-function openEditor() {
+function openEditor() { location.href="https://tickets.druckkammer.eu/admin";return;
     if (editorUnlocked) return showEditor();
     if ($('crewGate').open) return;
     priorFocus = document.activeElement;
@@ -2493,6 +2489,19 @@ window.addEventListener('hashchange', () => {
         openEditor();
 });
 setInterval(countdown, 60000);
+
+// DK_WEBSITE_CONTROL_V1 — server-published content and availability.
+(()=>{
+ const ROOT=document.documentElement,SHOP='https://tickets.druckkammer.eu',gate=$('dkSiteGate'),title=$('dkGateTitle'),msg=$('dkGateMessage'),legal=$('dkGateLegal');let revision=null,busy=false,lastMode='loading',lastData=null;
+ const money=new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}),clock=new Intl.DateTimeFormat('de-DE',{dateStyle:'short',timeStyle:'short',timeZone:'Europe/Berlin'});
+ const node=(t,c,v)=>el(t,c,v);
+ function links(l){legal.replaceChildren();for(const [k,label] of [['impressum','Impressum'],['privacy','Datenschutz']]){try{const u=new URL(l?.[k]||base.legal?.[k]);if(u.protocol!=='https:')continue;const a=node('a','',label);a.href=u.href;legal.append(a)}catch{}}}
+ function mode(m,message,l){lastMode=m;if(m==='open'){delete ROOT.dataset.dkMode;gate.hidden=true;return;}ROOT.dataset.dkMode=m;gate.hidden=false;title.textContent=m==='maintenance'?'UNDER CONSTRUCTION.':m==='closed'?'GESCHLOSSEN.':'VORÜBERGEHEND NICHT ERREICHBAR.';msg.textContent=message||(m==='maintenance'?'Wir arbeiten gerade an unserer Website. Schau später wieder vorbei.':m==='closed'?'Unsere Website ist derzeit geschlossen.':'Der aktuelle Status konnte nicht geladen werden. Bitte versuche es erneut.');links(l);try{if($('announcementDialog').open)$('announcementDialog').close()}catch{} }
+ function paint(x){const host=$('ticketBox')?.querySelector('.early-bird-link');if(!host)return;let panel=host.querySelector('.dk-live-ticket-panel');if(!panel){panel=node('div','dk-live-ticket-panel');panel.setAttribute('aria-label','Aktuelle Online-Tickets');host.insertBefore(panel,host.querySelector('a')||null)}panel.replaceChildren();const a=host.querySelector('a');if(a)a.hidden=!x.ready;if(!x.ready){panel.append(node('p','dk-live-note','Online-Vorverkauf noch nicht freigeschaltet.'));return}if(!x.categories.length){panel.append(node('p','dk-live-note','Aktuell keine Online-Tickets verfügbar.'));return}const groups=new Map();for(const c of x.categories){let g=groups.get(c.event_id);if(!g){g=node('section','dk-live-event');g.append(node('h3','',c.event_name),node('p','dk-live-meta',[fmtDate(c.event_date),c.time,c.place].filter(Boolean).join(' · ')));groups.set(c.event_id,g);panel.append(g)}const row=node('div','dk-live-row'),top=node('div','dk-live-top');top.append(node('span','',c.title),node('span','dk-live-price',money.format(c.cents/100)));row.append(top);const label={open:'Noch '+c.available+' Tickets verfügbar',soldout:'Ausverkauft',closed:'Vorverkauf beendet',upcoming:'Verkaufsstart: '+clock.format(new Date(c.starts*1000))};const status=node('div','dk-live-status',label[c.status]||'Verfügbarkeit im Ticketshop prüfen');status.dataset.state=c.status;row.append(status);if(['open','soldout'].includes(c.status)){const track=node('div','dk-live-track'),fill=node('span','dk-live-fill');fill.style.width=Math.max(0,Math.min(100,(1-c.available/Math.max(1,c.capacity))*100))+'%';track.setAttribute('aria-hidden','true');track.append(fill);row.append(track)}row.append(node('div','dk-live-meta',c.adult_only?'Ab 18':'Ab 16 mit U18-Bedingungen'));g.append(row)}panel.append(node('p','dk-live-note','Live-Stand: '+clock.format(new Date())+' · Verfügbarkeit wird beim Kauf erneut geprüft.'))}
+ async function refresh(){if(busy||document.hidden)return;busy=true;const c=new AbortController(),timeout=setTimeout(()=>c.abort(),10000);try{const r=await fetch(SHOP+'/api/public/website',{credentials:'omit',cache:'no-store',signal:c.signal});if(!r.ok)throw Error('HTTP '+r.status);const x=await r.json();if(!['open','maintenance','closed'].includes(x.mode)||typeof x.revision!=='string')throw Error('Ungültiger Status');if(x.mode!=='open'){mode(x.mode,x.message,x.legal);return}if(!x.data||!Array.isArray(x.categories)||typeof x.ready!=='boolean')throw Error('Ungültige Website-Daten');if(revision!==x.revision){data=clean({...x.data,showEditor:false,shopUrl:SHOP});render();revision=x.revision}lastData=x;mode('open');paint(x);if(lastMode==='open')nextAnnouncement();}catch{mode('unavailable','',lastData?.legal)}finally{clearTimeout(timeout);busy=false}}
+ refresh();setInterval(refresh,30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+})();
+
 </script>
 
 
